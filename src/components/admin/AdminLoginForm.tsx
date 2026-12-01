@@ -3,7 +3,11 @@
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 
-export function AdminLoginForm() {
+/**
+ * Anmeldeformular. Ohne `onSuccess` geht es danach zur Verwaltung (/admin);
+ * mit `onSuccess` (Login-Fenster im Footer) bleibt man auf der aktuellen Seite.
+ */
+export function AdminLoginForm({ onSuccess }: { onSuccess?: () => void }) {
   const router = useRouter();
   const id = useId();
   const [email, setEmail] = useState("");
@@ -25,6 +29,12 @@ export function AdminLoginForm() {
       if (!res.ok) {
         setError(data.error ?? "Anmeldung fehlgeschlagen.");
         setLoading(false);
+        return;
+      }
+      if (onSuccess) {
+        setLoading(false);
+        setPassword("");
+        onSuccess();
         return;
       }
       router.push("/admin");

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { brand } from "@/brand.config";
+import { FooterLogin } from "./FooterLogin";
 import { Icon } from "./Icon";
 
 const columns: {
@@ -149,6 +150,7 @@ export function Footer() {
           <div className="flex items-center gap-3.5">
             <span>Folgen Sie uns</span>
             <SocialLinks />
+            <FooterLogin />
           </div>
         </div>
       </div>
@@ -172,8 +174,9 @@ export function Footer() {
             </Link>
           ))}
         </nav>
-        <div className="flex gap-3.5">
+        <div className="flex items-center gap-3.5">
           <SocialLinks />
+          <FooterLogin />
         </div>
       </div>
     </footer>

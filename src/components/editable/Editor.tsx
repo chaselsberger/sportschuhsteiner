@@ -48,7 +48,7 @@ function PencilIcon({ type }: { type: ContentType }) {
  * Es wird nur der reine Text bzw. die Bilddatei ersetzt – Formatierung
  * kommt weiterhin ausschließlich aus dem Code.
  */
-export function Editor() {
+export function Editor({ justLoggedIn = false }: { justLoggedIn?: boolean }) {
   const [admin, setAdmin] = useState<boolean | null>(null);
   const [customized, setCustomized] = useState<Set<string>>(new Set());
   const [credits, setCredits] = useState<string[]>([]);
@@ -57,6 +57,19 @@ export function Editor() {
   const [menu, setMenu] = useState<{ x: number; y: number; target: Target } | null>(null);
   const [dialog, setDialog] = useState<Target | null>(null);
   const frame = useRef(0);
+  const [hint, setHint] = useState(justLoggedIn);
+
+  // Kurzer Hinweis nach dem Login, damit klar ist, wie es weitergeht.
+  useEffect(() => {
+    if (!hint) return;
+    const timer = window.setTimeout(() => setHint(false), 9000);
+    return () => window.clearTimeout(timer);
+  }, [hint]);
+
+  const logout = useCallback(async () => {
+    await fetch("/api/admin/logout", { method: "POST" }).catch(() => {});
+    window.location.reload();
+  }, []);
 
   // Eingeloggt? Und welche Stellen wurden schon bearbeitet?
   useEffect(() => {
@@ -203,11 +216,36 @@ export function Editor() {
         </div>
       )}
 
+      {/* Hinweis direkt nach dem Login */}
+      {admin && hint && (
+        <div
+          role="status"
+          className="fixed bottom-[160px] right-3 z-[95] max-w-[300px] rounded-2xl bg-white p-4 text-sm leading-relaxed text-nachtblau shadow-2xl ring-1 ring-karte-rand lg:bottom-20 lg:right-5"
+        >
+          <b>Angemeldet.</b> Mit Rechtsklick auf einen Text oder ein Foto
+          ändern Sie es direkt. Am Handy: unten „Bearbeiten“ einschalten.
+          <button
+            type="button"
+            onClick={() => setHint(false)}
+            className="mt-2 block font-extrabold underline"
+          >
+            Verstanden
+          </button>
+        </div>
+      )}
+
       {/* Schwebende Leiste */}
       <div className="fixed bottom-[88px] right-3 z-[95] flex items-center gap-2 rounded-full bg-nachtblau py-1.5 pl-4 pr-1.5 text-[13px] font-extrabold text-white shadow-xl lg:bottom-5 lg:right-5">
         <Link href="/admin" className="text-white/85 hover:text-white">
           Verwaltung
         </Link>
+        <button
+          type="button"
+          onClick={() => void logout()}
+          className="text-white/85 hover:text-white"
+        >
+          Abmelden
+        </button>
         <button
           type="button"
           onClick={toggleMode}
