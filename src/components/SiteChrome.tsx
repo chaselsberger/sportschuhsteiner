@@ -5,6 +5,7 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { MobileTabBar } from "./MobileTabBar";
 import { CookieBanner } from "./CookieBanner";
+import { EditorLoader } from "./editable/EditorLoader";
 
 /**
  * Shop-Navigation (Header/Footer/Tableiste/Cookie-Banner) blenden wir im
@@ -26,6 +27,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <Footer />
       <MobileTabBar />
       <CookieBanner />
+      <EditorLoader />
     </>
   );
 }

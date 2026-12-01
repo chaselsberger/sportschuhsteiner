@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Editable } from "./editable/Editable";
 import { MountainMark } from "./MountainMark";
 
 export type Crumb = { href?: string; label: string };
@@ -11,11 +12,14 @@ export function PageHero({
   crumbs,
   title,
   lead,
+  leadKey,
   children,
 }: {
   crumbs: Crumb[];
   title: React.ReactNode;
   lead?: React.ReactNode;
+  /** Kennung, damit der Lead-Text im Website-Editor änderbar ist (nur bei Text-Lead). */
+  leadKey?: string;
   children?: React.ReactNode;
 }) {
   return (
@@ -42,11 +46,19 @@ export function PageHero({
           </ol>
         </nav>
         <h1 className="t-h1 max-w-[900px] text-white">{title}</h1>
-        {lead && (
-          <p className="m-0 max-w-[720px] text-base leading-relaxed text-hellblau lg:text-lg">
-            {lead}
-          </p>
-        )}
+        {lead &&
+          (leadKey && typeof lead === "string" ? (
+            <Editable
+              k={leadKey}
+              className="m-0 max-w-[720px] text-base leading-relaxed text-hellblau lg:text-lg"
+            >
+              {lead}
+            </Editable>
+          ) : (
+            <p className="m-0 max-w-[720px] text-base leading-relaxed text-hellblau lg:text-lg">
+              {lead}
+            </p>
+          ))}
         {children}
       </div>
     </section>

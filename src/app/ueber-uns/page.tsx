@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
+import { Editable } from "@/components/editable/Editable";
+import { EditableImage } from "@/components/editable/EditableImage";
 
 export const metadata: Metadata = {
   title: "Über uns",
@@ -49,25 +50,35 @@ export default function UeberUnsPage() {
           <h2 className="t-h2 text-nachtblau">
             Was wir anpacken, hat Hand und Fuß.
           </h2>
-          <p className="m-0 text-lg leading-relaxed text-text">
+          <Editable
+            k="ueber-uns.text-1"
+            className="m-0 text-lg leading-relaxed text-text"
+          >
             Mit diesem Anspruch an uns selbst gehen wir jeden Tag in unser
             Geschäft und finden für unsere Kundinnen und Kunden das passende
             Equipment. In all den Jahren haben wir uns auf die professionelle
             Lauf- und Fußanalyse spezialisiert, weil wir aus eigener Erfahrung
             wissen, wie wichtig der richtige Schuh ist.
-          </p>
-          <p className="m-0 text-lg leading-relaxed text-text">
+          </Editable>
+          <Editable
+            k="ueber-uns.text-2"
+            className="m-0 text-lg leading-relaxed text-text"
+          >
             Nach vielen Jahren Erfahrung im Bootfitting widmen wir uns mit viel
             Sorgfalt Ihren Anliegen – in unserem Geschäft in Scheffau am Wilden
             Kaiser.
-          </p>
-          <p className="m-0 text-lg font-extrabold text-nachtblau">
+          </Editable>
+          <Editable
+            k="ueber-uns.text-3"
+            className="m-0 text-lg font-extrabold text-nachtblau"
+          >
             Schauen Sie vorbei – wir freuen uns auf Sie!
-          </p>
+          </Editable>
         </div>
         <div className="grid flex-1 grid-cols-2 gap-4 lg:gap-6">
           <div className="relative aspect-[3/4] overflow-hidden rounded-3xl">
-            <Image
+            <EditableImage
+              k="ueber-uns.bild-1"
               src="/images/ueber-uns-georg.webp"
               alt="Skitag im Tiefschnee"
               fill
@@ -76,7 +87,8 @@ export default function UeberUnsPage() {
             />
           </div>
           <div className="relative mt-10 aspect-[3/4] overflow-hidden rounded-3xl lg:mt-16">
-            <Image
+            <EditableImage
+              k="ueber-uns.bild-2"
               src="/images/ueber-uns-martina.webp"
               alt="Bergwanderung im Sommer"
               fill
@@ -89,7 +101,7 @@ export default function UeberUnsPage() {
 
       <section className="page-x pb-12 lg:pb-20">
         <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3 lg:gap-6">
-          {values.map((v) => (
+          {values.map((v, i) => (
             <li
               key={v.title}
               className="flex flex-col gap-3 rounded-3xl border border-karte-rand bg-white p-7"
@@ -98,9 +110,12 @@ export default function UeberUnsPage() {
                 <Icon name={v.icon} size={40} />
               </span>
               <h3 className="t-h4 text-nachtblau">{v.title}</h3>
-              <p className="m-0 text-[15px] leading-relaxed text-text-muted">
+              <Editable
+                k={`ueber-uns.wert-${i + 1}`}
+                className="m-0 text-[15px] leading-relaxed text-text-muted"
+              >
                 {v.text}
-              </p>
+              </Editable>
             </li>
           ))}
         </ul>

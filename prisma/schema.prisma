@@ -161,3 +161,22 @@ model AdminUser {
   name         String
   createdAt    DateTime @default(now())
 }
+
+/// Vom Betreiber bearbeitbare Seiteninhalte (Texte und Fotos der öffentlichen
+/// Seiten). `key` ist die feste Kennung der Stelle im Code (z. B.
+/// "ueber-uns.intro-1"). Gibt es keine Zeile, gilt der Standardinhalt aus dem
+/// Code – "Original wiederherstellen" löscht daher einfach die Zeile.
+model SiteContent {
+  key       String   @id
+  /// "text" oder "image"
+  kind      String
+  /// Text: der Inhalt. Bild: Dateiname in SITE_PHOTOS_DIR.
+  value     String
+  /// Nur Bilder: Bildbeschreibung (alt-Text); null = Standard aus dem Code.
+  alt       String?
+  /// Nur Bilder: Urheber/Copyright (z. B. "Mathäus Gartner/TVB Wilder Kaiser"),
+  /// wird im Impressum unter "Bildnachweise" aufgeführt.
+  credit    String?
+  updatedAt DateTime @updatedAt
+  updatedBy String?
+}

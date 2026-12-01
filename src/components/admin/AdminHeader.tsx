@@ -93,6 +93,12 @@ export function AdminHeader() {
               </Link>
             );
           })}
+          <a
+            href="/"
+            className="mt-2 rounded-xl bg-logogelb px-3 py-3 text-[15px] font-extrabold text-nachtblau"
+          >
+            Website bearbeiten
+          </a>
           <div className="mt-auto border-t border-white/15 pt-4">
             <AdminLogoutButton />
           </div>

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { categories } from "@/brand.config";
 import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
+import { Editable } from "@/components/editable/Editable";
+import { EditableImage } from "@/components/editable/EditableImage";
 import { BrandBand } from "@/components/home/VisitSection";
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function SortimentPage() {
       <PageHero
         crumbs={[{ href: "/", label: "Start" }, { label: "Sortiment" }]}
         title="Wohin soll Ihr Schuh Sie tragen?"
+        leadKey="sortiment.lead"
         lead="Vom Trailrun am Hintersteiner See bis zur Skitour auf die Hohe Salve – für jede Gelegenheit der passende Schuh."
       />
 
@@ -29,7 +31,8 @@ export default function SortimentPage() {
                 href={`/sortiment/${cat.slug}`}
                 className="lift zoom relative block h-[176px] overflow-hidden rounded-[18px] text-white sm:h-[240px] lg:h-[300px] lg:rounded-[22px]"
               >
-                <Image
+                <EditableImage
+                  k={`kategorie.${cat.slug}.bild`}
                   src={cat.image}
                   alt=""
                   fill
@@ -62,10 +65,13 @@ export default function SortimentPage() {
             <p className="t-h3 m-0 text-nachtblau">
               Nicht sicher, welcher Schuh passt?
             </p>
-            <p className="m-0 max-w-[620px] text-base leading-relaxed text-text-muted">
+            <Editable
+              k="sortiment.hilfe"
+              className="m-0 max-w-[620px] text-base leading-relaxed text-text-muted"
+            >
               Kommen Sie zur Fußanalyse – danach wissen wir beide, welcher Schuh
               zu Ihrem Fuß und Ihrem Vorhaben passt.
-            </p>
+            </Editable>
           </div>
           <a
             href="#termin"

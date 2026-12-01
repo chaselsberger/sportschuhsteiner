@@ -1,10 +1,26 @@
 import type { Metadata } from "next";
 import { brand } from "@/brand.config";
 import { PageHero } from "@/components/PageHero";
+import { getImageCredits, normalizeCredit } from "@/lib/site-content";
 
 export const metadata: Metadata = { title: "Impressum" };
 
-export default function ImpressumPage() {
+/** Fest hinterlegte Bildnachweise (Fotos, die schon im Code liegen). */
+const staticCredits = [
+  "Molibso",
+  "Georg Steiner",
+  "Manuel Bialucha",
+  "Tobias Knaubert",
+  "Mathäus Gartner / TVB Wilder Kaiser",
+];
+
+export default async function ImpressumPage() {
+  // Zusätzlich: Copyright-Angaben von Fotos, die im Website-Editor hochgeladen wurden.
+  const known = new Set(staticCredits.map(normalizeCredit));
+  const uploadedCredits = (await getImageCredits()).filter(
+    (c) => !known.has(normalizeCredit(c)),
+  );
+
   return (
     <>
       <PageHero
@@ -68,11 +84,9 @@ export default function ImpressumPage() {
                 Bildnachweise
               </h2>
               <ul className="mt-2 space-y-1">
-                <li>© Molibso</li>
-                <li>© Georg Steiner</li>
-                <li>© Manuel Bialucha</li>
-                <li>© Tobias Knaubert</li>
-                <li>© Mathäus Gartner / TVB Wilder Kaiser</li>
+                {[...staticCredits, ...uploadedCredits].map((credit) => (
+                  <li key={credit}>© {credit}</li>
+                ))}
               </ul>
             </section>
 

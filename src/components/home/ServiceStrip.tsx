@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { brand, serviceHighlights } from "@/brand.config";
 import { Icon } from "../Icon";
+import { Editable } from "../editable/Editable";
 
 const tel = `tel:${brand.contact.phone.replace(/\s+/g, "")}`;
 
@@ -70,9 +71,13 @@ export function ServiceStrip() {
                 <span className="text-[17px] font-extrabold text-nachtblau">
                   {s.label}
                 </span>
-                <span className="text-sm leading-normal text-text-muted">
+                <Editable
+                  as="span"
+                  k={`start.service.${s.slug}`}
+                  className="text-sm leading-normal text-text-muted"
+                >
                   {s.text}
-                </span>
+                </Editable>
               </Link>
             </li>
           ))}

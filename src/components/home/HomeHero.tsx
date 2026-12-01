@@ -1,9 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "../Icon";
 import { MountainMark } from "../MountainMark";
 import { HeroRidge, HeroRidgeMobile } from "../RidgeLine";
 import { getHeroImage } from "@/lib/hero-image";
+import { Editable } from "../editable/Editable";
+import { EditableImage } from "../editable/EditableImage";
 
 /**
  * Einstieg. Desktop: Text links auf Nachtblau, Foto rechts, Grat-Linie mit
@@ -25,14 +26,21 @@ export function HomeHero() {
         <h1 className="t-h1 text-white">
           Auf dem richtigen <span className="mark-gelb">Fuß</span> erwischt.
         </h1>
-        <p className="m-0 text-base leading-relaxed text-[#D6E6EC] lg:hidden">
+        {/* Mobil und Desktop teilen sich eine Kennung: wird der Text geändert, gilt er für beide. */}
+        <Editable
+          k="start.hero.text"
+          className="m-0 text-base leading-relaxed text-[#D6E6EC] lg:hidden"
+        >
           Fußanalyse, Einlagen nach Maß und Beratung, die sich Zeit nimmt – in
           Scheffau am Wilden Kaiser.
-        </p>
-        <p className="m-0 hidden max-w-[500px] text-[19px] leading-relaxed text-[#D6E6EC] lg:block">
+        </Editable>
+        <Editable
+          k="start.hero.text"
+          className="m-0 hidden max-w-[500px] text-[19px] leading-relaxed text-[#D6E6EC] lg:block"
+        >
           Fußanalyse auf der Druckmessplatte, Einlagen nach Maß und Beratung,
           die sich Zeit nimmt. Qualitätsprodukte für jeden Fuß.
-        </p>
+        </Editable>
         <div className="flex flex-col gap-3.5 lg:mt-1.5 lg:flex-row lg:flex-wrap">
           <a
             href="#termin"
@@ -52,13 +60,15 @@ export function HomeHero() {
       </div>
 
       <div className="relative order-first h-[300px] overflow-hidden sm:h-[420px] lg:order-none lg:h-auto lg:flex-1">
-        <Image
+        <EditableImage
+          k="start.hero.bild"
           key={heroImage.src}
           src={heroImage.src}
           alt={heroImage.alt}
           fill
           preload
-          sizes="(min-width: 1024px) 46vw, 100vw"
+          sizes="(min-width: 1280px) calc(100vw - 640px), (min-width: 1024px) 46vw, 100vw"
+          quality={90}
           className="object-cover object-[60%_40%] lg:object-[50%_40%]"
         />
         <div className="absolute right-10 top-10 hidden items-center gap-3.5 rounded-[18px] bg-[rgba(244,241,234,0.94)] px-5 py-4 text-nachtblau lg:flex">

@@ -31,5 +31,15 @@ export async function POST(request: Request) {
   session.name = user.name;
   await session.save();
 
-  return NextResponse.json({ ok: true });
+  const response = NextResponse.json({ ok: true });
+  // Hinweis-Cookie für den Website-Editor (nur "bitte Editor laden", kein
+  // Zugangsschlüssel – die Prüfung macht der Server über die Session).
+  response.cookies.set("sss-editor", "1", {
+    path: "/",
+    maxAge: 60 * 60 * 12,
+    sameSite: "lax",
+    httpOnly: false,
+    secure: process.env.NEXT_PUBLIC_SITE_ENV === "production",
+  });
+  return response;
 }

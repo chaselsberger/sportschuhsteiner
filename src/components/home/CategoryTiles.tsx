@@ -1,7 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { homeCategories } from "@/brand.config";
 import { Icon } from "../Icon";
+import { Editable } from "../editable/Editable";
+import { EditableImage } from "../editable/EditableImage";
 
 /** „Wohin soll Ihr Schuh Sie tragen?“ – Foto-Kacheln je Sportart */
 export function CategoryTiles() {
@@ -19,10 +20,13 @@ export function CategoryTiles() {
             Wohin soll Ihr Schuh Sie tragen?
           </h2>
         </div>
-        <p className="m-0 hidden max-w-[420px] text-base leading-relaxed text-text-muted lg:block">
+        <Editable
+          k="start.sortiment.text"
+          className="m-0 hidden max-w-[420px] text-base leading-relaxed text-text-muted lg:block"
+        >
           Vom Trailrun am Hintersteiner See bis zur Skitour auf die Hohe Salve –
           wir finden den Schuh, der zu Ihrem Fuß und Ihrem Vorhaben passt.
-        </p>
+        </Editable>
       </div>
 
       <ul className="m-0 grid list-none grid-cols-2 gap-2.5 p-0 md:grid-cols-3 lg:gap-6">
@@ -32,7 +36,8 @@ export function CategoryTiles() {
               href={`/sortiment/${cat.slug}`}
               className="lift zoom relative block h-[176px] overflow-hidden rounded-[18px] text-white sm:h-[240px] lg:h-[330px] lg:rounded-[22px]"
             >
-              <Image
+              <EditableImage
+                k={`kategorie.${cat.slug}.bild`}
                 src={cat.image}
                 alt=""
                 fill
@@ -54,7 +59,13 @@ export function CategoryTiles() {
                 </span>
                 <span className="flex flex-1 flex-col gap-0.5">
                   <span className="t-h4">{cat.label}</span>
-                  <span className="text-sm text-hellblau">{cat.teaser}</span>
+                  <Editable
+                    as="span"
+                    k={`start.kategorie.${cat.slug}.teaser`}
+                    className="text-sm text-hellblau"
+                  >
+                    {cat.teaser}
+                  </Editable>
                 </span>
                 <span className="shrink-0">
                   <Icon name="arrow" size={22} />

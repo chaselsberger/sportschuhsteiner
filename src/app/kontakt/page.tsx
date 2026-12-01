@@ -5,6 +5,7 @@ import { Icon } from "@/components/Icon";
 import { MapIllustration } from "@/components/MapIllustration";
 import { OpeningHoursTable } from "@/components/OpeningHoursTable";
 import { PageHero } from "@/components/PageHero";
+import { Editable } from "@/components/editable/Editable";
 import { shopClock } from "@/lib/opening-hours";
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ export default function KontaktPage() {
       <PageHero
         crumbs={[{ href: "/", label: "Start" }, { label: "Kontakt & Anfahrt" }]}
         title="Kontakt & Anfahrt"
+        leadKey="kontakt.lead"
         lead="Mitten am Wilden Kaiser – zwischen Söll und Ellmau, gut erreichbar aus Kufstein und Wörgl."
       />
 
@@ -85,10 +87,13 @@ export default function KontaktPage() {
         <div className="flex flex-col gap-4 rounded-3xl bg-nachtblau p-7 text-white lg:flex-row lg:items-center lg:justify-between lg:p-10">
           <div className="flex flex-col gap-3">
             <h2 className="t-h3 text-white">Termin vereinbaren</h2>
-            <p className="m-0 max-w-[620px] text-base leading-relaxed text-hellblau">
+            <Editable
+              k="kontakt.termin"
+              className="m-0 max-w-[620px] text-base leading-relaxed text-hellblau"
+            >
               Termine vereinbaren wir persönlich am Telefon – für Skischuhe,
               Tourenskischuhe und Sporteinlagen ist ein Termin immer nötig.
-            </p>
+            </Editable>
           </div>
           <a
             href={tel}

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { brand } from "@/brand.config";
 import { Icon, type IconName } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
 import { PromiseSection } from "@/components/home/PromiseSection";
+import { Editable } from "@/components/editable/Editable";
+import { EditableImage } from "@/components/editable/EditableImage";
 
 export const metadata: Metadata = {
   title: "Beratung & Service",
@@ -122,6 +123,7 @@ export default function BeratungServicePage() {
           { label: "Beratung & Service" },
         ]}
         title="Beratung & Service"
+        leadKey="beratung.lead"
         lead="Zuerst steht die Analyse – damit Sie am Ende einen Schuh tragen, der wirklich passt."
       />
 
@@ -172,9 +174,12 @@ export default function BeratungServicePage() {
                 <Icon name={s.icon} size={40} />
               </span>
               <h2 className="t-h3 text-nachtblau">{s.title}</h2>
-              <p className="m-0 max-w-[640px] text-base leading-relaxed text-text">
+              <Editable
+                k={`beratung.${s.id}.text`}
+                className="m-0 max-w-[640px] text-base leading-relaxed text-text"
+              >
                 {s.intro}
-              </p>
+              </Editable>
               {s.appointment && (
                 <p className="m-0 flex max-w-[640px] items-start gap-3 rounded-2xl bg-stein-2 p-4 text-[15px] leading-relaxed text-nachtblau">
                   <span className="mt-0.5 shrink-0 text-linkblau">
@@ -192,16 +197,20 @@ export default function BeratungServicePage() {
               )}
               {s.points && (
                 <ul className="m-0 flex list-none flex-col gap-4 p-0">
-                  {s.points.map((pt) => (
+                  {s.points.map((pt, j) => (
                     <li key={pt.h} className="flex gap-3">
                       <span className="mt-0.5 shrink-0 text-linkblau">
                         <Icon name="check" size={20} />
                       </span>
                       <span>
                         <b className="block text-nachtblau">{pt.h}</b>
-                        <span className="text-[15px] leading-relaxed text-text-muted">
+                        <Editable
+                          as="span"
+                          k={`beratung.${s.id}.punkt-${j + 1}`}
+                          className="text-[15px] leading-relaxed text-text-muted"
+                        >
                           {pt.p}
-                        </span>
+                        </Editable>
                       </span>
                     </li>
                   ))}
@@ -210,7 +219,8 @@ export default function BeratungServicePage() {
             </div>
             {s.image && (
               <div className="relative h-[240px] lg:h-auto lg:min-h-[340px] lg:w-[44%] lg:shrink-0">
-                <Image
+                <EditableImage
+                  k={`beratung.${s.id}.bild`}
                   src={s.image.src}
                   alt={s.image.alt}
                   fill
@@ -232,7 +242,10 @@ export default function BeratungServicePage() {
               <Icon name="heart" size={40} />
             </span>
             <h2 className="t-h3 text-nachtblau">Physio- &amp; Podotherapie</h2>
-            <p className="m-0 max-w-[760px] text-base leading-relaxed text-text-muted">
+            <Editable
+              k="beratung.physio.text"
+              className="m-0 max-w-[760px] text-base leading-relaxed text-text-muted"
+            >
               Unsere Mission ist es, Ihre Gesundheit und Ihr Wohlbefinden zu
               fördern, indem wir hochwertige Schuhe und maßgefertigte Einlagen
               bieten, die perfekt zu Ihren Bedürfnissen passen. Wir arbeiten
@@ -240,16 +253,19 @@ export default function BeratungServicePage() {
               Schuhe nicht nur modisch sind, sondern auch Ihre Anforderungen
               an eine gesunde Bewegung erfüllen – auf Empfehlung von Georg und
               Martina.
-            </p>
+            </Editable>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-2 rounded-2xl border border-karte-rand bg-white p-6">
               <b className="text-nachtblau">Physio- und Podotherapie in Going</b>
-              <p className="m-0 text-[15px] leading-relaxed text-text-muted">
+              <Editable
+                k="beratung.physio.kontakt-1"
+                className="m-0 text-[15px] leading-relaxed text-text-muted"
+              >
                 Kontakt aufnehmen mit Physiotherapeutin und Podotherapeutin
                 Helene.
-              </p>
+              </Editable>
               <a
                 href="https://www.physiotherapie-helenemonitzer.com/"
                 target="_blank"
@@ -262,9 +278,12 @@ export default function BeratungServicePage() {
             </div>
             <div className="flex flex-col gap-2 rounded-2xl border border-karte-rand bg-white p-6">
               <b className="text-nachtblau">Physiotherapie in Wörgl</b>
-              <p className="m-0 text-[15px] leading-relaxed text-text-muted">
+              <Editable
+                k="beratung.physio.kontakt-2"
+                className="m-0 text-[15px] leading-relaxed text-text-muted"
+              >
                 Kontakt aufnehmen mit Physiotherapeutin Silvia.
-              </p>
+              </Editable>
               <a
                 href="https://www.aguatsgfühl.at/"
                 target="_blank"
@@ -285,14 +304,18 @@ export default function BeratungServicePage() {
                 "Maßgeschneiderte Einlagen, individuell auf Ihre Fußstruktur abgestimmt.",
                 "Abwicklung über Ihr Physiotherapie-Team – bei entsprechender Zusatzversicherung können die Kosten über die Krankenkasse verrechnet werden.",
                 "Breite Auswahl an qualitativ hochwertigen Schuhen in unserem Sortiment.",
-              ].map((item) => (
+              ].map((item, i) => (
                 <li key={item} className="flex gap-3">
                   <span className="mt-0.5 shrink-0 text-linkblau">
                     <Icon name="check" size={20} />
                   </span>
-                  <span className="text-[15px] leading-relaxed text-text-muted">
+                  <Editable
+                    as="span"
+                    k={`beratung.physio.leistung-${i + 1}`}
+                    className="text-[15px] leading-relaxed text-text-muted"
+                  >
                     {item}
-                  </span>
+                  </Editable>
                 </li>
               ))}
             </ul>

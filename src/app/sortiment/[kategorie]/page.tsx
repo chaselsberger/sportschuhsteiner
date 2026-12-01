@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { appointmentRequiredCategories, brand, categories } from "@/brand.config";
 import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
+import { Editable } from "@/components/editable/Editable";
+import { EditableImage } from "@/components/editable/EditableImage";
 import { ProductCard } from "@/components/ProductCard";
 import { badgeFor } from "@/lib/product-types";
 import { getPublishedProductsByCategory } from "@/lib/products";
@@ -129,11 +130,13 @@ export default async function KategoriePage({
         ]}
         title={cat.label}
         lead={descriptions[cat.slug]}
+        leadKey={`kategorie.${cat.slug}.lead`}
       />
 
       <section className="page-x flex flex-col gap-8 py-10 lg:flex-row lg:gap-14 lg:py-16">
         <div className="relative h-[260px] overflow-hidden rounded-3xl lg:h-[420px] lg:w-[55%] lg:shrink-0">
-          <Image
+          <EditableImage
+            k={`kategorie.${cat.slug}.bild`}
             src={cat.image}
             alt=""
             fill
@@ -149,13 +152,14 @@ export default async function KategoriePage({
           {detail && (
             <>
               <h2 className="t-h3 text-nachtblau">{detail.heading}</h2>
-              {detail.paragraphs.map((text) => (
-                <p
+              {detail.paragraphs.map((text, i) => (
+                <Editable
                   key={text}
+                  k={`kategorie.${cat.slug}.absatz-${i + 1}`}
                   className="m-0 text-base leading-relaxed text-text-muted"
                 >
                   {text}
-                </p>
+                </Editable>
               ))}
             </>
           )}
@@ -164,11 +168,14 @@ export default async function KategoriePage({
           ) : (
             <h2 className="t-h3 text-nachtblau">Beratung zuerst</h2>
           )}
-          <p className="m-0 text-base leading-relaxed text-text-muted">
+          <Editable
+            k={`kategorie.${cat.slug}.beratung`}
+            className="m-0 text-base leading-relaxed text-text-muted"
+          >
             Welcher Schuh passt, zeigt sich am Fuß – nicht im Katalog. Wir
             messen, beraten und passen an, damit Sie mit einem Paar nach Hause
             gehen, das wirklich sitzt.
-          </p>
+          </Editable>
           {needsAppointment && (
             <p className="m-0 flex items-start gap-3 rounded-2xl bg-stein-2 p-4 text-[15px] leading-relaxed text-nachtblau">
               <span className="mt-0.5 shrink-0 text-linkblau">
