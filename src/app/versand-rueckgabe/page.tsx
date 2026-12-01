@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { brand } from "@/brand.config";
 import { DraftNotice } from "@/components/DraftNotice";
 import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = { title: "Versand & Rückgabe" };
 
 export default function VersandRueckgabePage() {
+  if (!brand.shopEnabled) notFound();
   return (
     <>
       <PageHero

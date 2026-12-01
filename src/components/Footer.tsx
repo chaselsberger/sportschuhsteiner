@@ -3,7 +3,11 @@ import Link from "next/link";
 import { brand } from "@/brand.config";
 import { Icon } from "./Icon";
 
-const columns = [
+const columns: {
+  title: string;
+  shopOnly?: boolean;
+  links: { href: string; label: string }[];
+}[] = [
   {
     title: "Sortiment",
     links: [
@@ -24,11 +28,11 @@ const columns = [
   },
   {
     title: "Shop",
+    shopOnly: true,
     links: [
       { href: "/gutscheine", label: "Gutscheine" },
       { href: "/versand-rueckgabe", label: "Versand & Abholung" },
       { href: "/versand-rueckgabe#zahlungsarten", label: "Zahlungsarten" },
-      { href: "/agb", label: "AGB" },
     ],
   },
   {
@@ -36,6 +40,7 @@ const columns = [
     links: [
       { href: "/impressum", label: "Impressum" },
       { href: "/datenschutz", label: "Datenschutz" },
+      { href: "/agb", label: "AGB" },
       { href: "/barrierefreiheit", label: "Barrierefreiheit" },
       { href: "/cookie-einstellungen", label: "Cookie-Einstellungen" },
     ],
@@ -76,6 +81,9 @@ function SocialLinks() {
 }
 
 export function Footer() {
+  const visibleColumns = columns.filter(
+    (col) => brand.shopEnabled || !col.shopOnly,
+  );
   return (
     <footer className="bg-tiefblau text-hellblau">
       {/* Desktop */}
@@ -104,8 +112,13 @@ export function Footer() {
               .
             </p>
           </div>
-          <div className="grid flex-1 grid-cols-4 gap-8 text-[15px]">
-            {columns.map((col) => (
+          <div
+            className="grid flex-1 gap-8 text-[15px]"
+            style={{
+              gridTemplateColumns: `repeat(${visibleColumns.length}, minmax(0, 1fr))`,
+            }}
+          >
+            {visibleColumns.map((col) => (
               <nav
                 key={col.title}
                 aria-label={col.title}

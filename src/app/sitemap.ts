@@ -13,7 +13,6 @@ const staticRoutes = [
   "impressum",
   "datenschutz",
   "agb",
-  "versand-rueckgabe",
   "barrierefreiheit",
   "cookie-einstellungen",
 ];
@@ -26,7 +25,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const routes = [
     ...staticRoutes,
-    ...(brand.shopEnabled ? ["gutscheine", "gutscheine/kaufen"] : []),
+    ...(brand.shopEnabled
+      ? ["gutscheine", "gutscheine/kaufen", "versand-rueckgabe"]
+      : []),
     ...categories.map((c) => `sortiment/${c.slug}`),
   ];
 
