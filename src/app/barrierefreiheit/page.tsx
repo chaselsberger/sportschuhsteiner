@@ -61,10 +61,6 @@ export default function BarrierefreiheitPage() {
               </h2>
               <p className="mt-2">
                 Wenn Ihnen eine Barriere auffällt, sagen Sie uns gerne Bescheid:{" "}
-                <a href={`mailto:${brand.contact.email}`} className="underline">
-                  {brand.contact.email}
-                </a>{" "}
-                oder{" "}
                 <a
                   href={`tel:${brand.contact.phone.replace(/\s+/g, "")}`}
                   className="underline"

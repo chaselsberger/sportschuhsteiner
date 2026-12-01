@@ -35,9 +35,8 @@ export const brand = {
   contact: {
     phone: "+43 680 3079814",
     phoneDisplay: "+43 680 307 98 14",
+    // Nur für Impressum/Datenschutz (gesetzlich nötig). Termine & Kontakt laufen ausschließlich telefonisch.
     email: "info@sport-schuh-steiner.at",
-    // TODO(Kunde): WhatsApp-Nummer für Terminanfragen bestätigen (aktuell = Mobilnummer oben angenommen)
-    whatsapp: "436803079814",
   },
   social: {
     instagram: "https://www.instagram.com/sportschuhsteiner",
@@ -230,7 +229,7 @@ export const serviceHighlights = [
     slug: "einlagen",
     label: "Einlagen nach Maß",
     mobileLabel: "Einlagen",
-    text: "Sporteinlagen – auch für Business- und Festschuhe.",
+    text: "Sporteinlagen – auch für Business- und Freizeitschuhe.",
     short: "nach Maß",
     icon: "insole",
   },
@@ -319,10 +318,8 @@ export const serviceAreas = [
   "Wörgl",
 ];
 
-export const appointmentReasons = [
-  "Fußanalyse",
-  "Einlagen",
-  "Bootfitting",
-  "Laufschuh-Beratung",
-  "Sonstiges",
-] as const;
+/** Kategorien, für die immer vorher ein Termin vereinbart werden muss */
+export const appointmentRequiredCategories: readonly string[] = [
+  "skischuhe",
+  "skitourenschuhe",
+];

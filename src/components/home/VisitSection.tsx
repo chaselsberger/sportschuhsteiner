@@ -73,7 +73,7 @@ export function VisitSection() {
           <OpeningHoursTable initialToday={today} tone="light" />
           <p className="m-0 flex items-center gap-2 text-[13px] text-grau">
             <Icon name="clock" size={16} />
-            Termine gerne auch außerhalb der Öffnungszeiten nach Vereinbarung.
+            Termine gerne auch außerhalb der Öffnungszeiten – nach telefonischer Vereinbarung.
           </p>
           <div className="flex flex-wrap gap-3">
             <a
@@ -81,21 +81,14 @@ export function VisitSection() {
               className="flex h-[52px] items-center gap-2.5 rounded-full border-2 border-nachtblau px-[22px] font-extrabold text-nachtblau hover:bg-white"
             >
               <Icon name="phone" size={20} />
-              Anrufen
-            </a>
-            <a
-              href={`mailto:${brand.contact.email}`}
-              className="flex h-[52px] items-center gap-2.5 rounded-full border-2 border-nachtblau px-[22px] font-extrabold text-nachtblau hover:bg-white"
-            >
-              <Icon name="mail" size={20} />
-              E-Mail
+              {brand.contact.phoneDisplay}
             </a>
             <a
               href="#termin"
               className="flex h-[52px] items-center gap-2.5 rounded-full bg-logogelb px-[22px] font-extrabold text-nachtblau hover:brightness-95"
             >
               <Icon name="calendar" size={20} />
-              Termin
+              Termin vereinbaren
             </a>
           </div>
         </div>
@@ -105,8 +98,15 @@ export function VisitSection() {
         <h2 className="t-h2 text-white">Öffnungszeiten</h2>
         <OpeningHoursTable initialToday={today} tone="dark" />
         <p className="m-0 text-xs text-eisblau">
-          Termine auch nach Vereinbarung
+          Termine auch nach telefonischer Vereinbarung
         </p>
+        <a
+          href={tel}
+          className="flex h-12 w-fit items-center gap-2.5 rounded-full bg-logogelb px-5 font-extrabold text-nachtblau"
+        >
+          <Icon name="phone" size={20} />
+          {brand.contact.phoneDisplay}
+        </a>
         <address className="text-[15px] not-italic leading-relaxed">
           {brand.address.street}
           <br />

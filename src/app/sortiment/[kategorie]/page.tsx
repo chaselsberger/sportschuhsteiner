@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { brand, categories } from "@/brand.config";
+import { appointmentRequiredCategories, brand, categories } from "@/brand.config";
 import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
 import { ProductCard } from "@/components/ProductCard";
@@ -21,12 +21,14 @@ const descriptions: Record<(typeof categories)[number]["slug"], string> = {
   skitourenschuhe:
     "Leicht bergauf, sicher bergab – Skitourenschuhe, individuell angepasst für lange Aufstiege.",
   schneeschuhe:
-    "Schneeschuhe zum Kauf oder im Verleih – mit 10 % Ermäßigung bei Vorlage der Wilder Kaiser GuestCard.",
+    "Schneeschuhe zum Kauf oder im Verleih – mit der Wilder Kaiser GuestCard gibt es 10 % Rabatt auf den Verleih (nicht auf Einkäufe).",
   berufsschuhe:
     "Berufsschuhe für Post, Gastronomie und Pflege – den ganzen Tag bequem und sicher auf den Beinen.",
   barfussschuhe:
     "Spüren, worauf man sich bewegt: gesunde Füße und guter Grip mit hochwertigen Barfußschuhen für Erwachsene und Kinder.",
 };
+
+const tel = `tel:${brand.contact.phone.replace(/\s+/g, "")}`;
 
 export const dynamic = "force-dynamic";
 
@@ -48,6 +50,8 @@ export default async function KategoriePage({
   const { kategorie } = await params;
   const cat = categories.find((c) => c.slug === kategorie);
   if (!cat) notFound();
+
+  const needsAppointment = appointmentRequiredCategories.includes(cat.slug);
 
   const products = brand.shopEnabled
     ? await getPublishedProductsByCategory(cat.shop, 4)
@@ -86,13 +90,30 @@ export default async function KategoriePage({
             messen, beraten und passen an, damit Sie mit einem Paar nach Hause
             gehen, das wirklich sitzt.
           </p>
+          {needsAppointment && (
+            <p className="m-0 flex items-start gap-3 rounded-2xl bg-stein-2 p-4 text-[15px] leading-relaxed text-nachtblau">
+              <span className="mt-0.5 shrink-0 text-linkblau">
+                <Icon name="calendar" size={22} />
+              </span>
+              <span>
+                <b>Nur mit Termin.</b> Bitte vereinbaren Sie vorher telefonisch
+                einen Termin unter{" "}
+                <a href={tel} className="whitespace-nowrap font-extrabold underline">
+                  {brand.contact.phoneDisplay}
+                </a>
+                .
+              </span>
+            </p>
+          )}
           <div className="flex flex-wrap gap-3">
             <a
-              href="#termin"
+              href={tel}
               className="flex h-[52px] items-center gap-2.5 rounded-full bg-logogelb px-6 font-extrabold text-nachtblau hover:brightness-95"
             >
-              <Icon name="calendar" size={20} />
-              Beratung anfragen
+              <Icon name="phone" size={20} />
+              {needsAppointment
+                ? `Termin vereinbaren: ${brand.contact.phoneDisplay}`
+                : `Jetzt anrufen: ${brand.contact.phoneDisplay}`}
             </a>
             <Link
               href="/sortiment"

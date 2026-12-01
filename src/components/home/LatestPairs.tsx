@@ -61,9 +61,9 @@ export async function LatestPairs() {
             </span>
           </p>
           <p className="m-0 flex items-center gap-4 text-base text-nachtblau">
-            <Icon name="mail" size={26} />
+            <Icon name="phone" size={26} />
             <span>
-              <b>Fragen zum Schuh?</b> Schreiben Sie uns – wir beraten Sie
+              <b>Fragen zum Schuh?</b> Rufen Sie uns an – wir beraten Sie
               gerne.
             </span>
           </p>

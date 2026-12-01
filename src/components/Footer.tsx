@@ -27,7 +27,6 @@ const columns = [
     links: [
       { href: "/gutscheine", label: "Gutscheine" },
       { href: "/versand-rueckgabe", label: "Versand & Abholung" },
-      { href: "/widerruf", label: "Rückgabe" },
       { href: "/versand-rueckgabe#zahlungsarten", label: "Zahlungsarten" },
       { href: "/agb", label: "AGB" },
     ],
@@ -95,14 +94,14 @@ export function Footer() {
               Scheffau am Wilden Kaiser.
             </p>
             <p className="m-0 text-[15px] leading-relaxed">
-              Fragen zu Größe oder Verfügbarkeit?{" "}
+              Fragen zu Größe oder Verfügbarkeit? Rufen Sie uns an:{" "}
               <a
-                href={`mailto:${brand.contact.email}`}
+                href={`tel:${brand.contact.phone.replace(/\s+/g, "")}`}
                 className="underline hover:text-logogelb"
               >
-                Schreiben Sie uns
-              </a>{" "}
-              – wir antworten schnell.
+                {brand.contact.phoneDisplay}
+              </a>
+              .
             </p>
           </div>
           <div className="grid flex-1 grid-cols-4 gap-8 text-[15px]">

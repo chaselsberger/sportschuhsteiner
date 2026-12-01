@@ -64,17 +64,13 @@ export default function DatenschutzPage() {
             <section>
               <h2 className="text-lg font-extrabold text-nachtblau">Kontakt und Terminanfragen</h2>
               <p className="mt-2">
-                Die Terminanfrage öffnet auf Ihrem Gerät WhatsApp oder Ihr E-Mail-Programm
-                mit einer vorausgefüllten Nachricht. Vor dem Absenden speichern wir die
-                Eingaben nicht auf unserem Server. Wenn Sie uns schreiben oder anrufen,
-                verarbeiten wir Ihre Kontaktdaten und den Inhalt Ihrer Anfrage zur
+                Termine vereinbaren wir ausschließlich telefonisch; über die Website
+                werden keine Terminanfragen übermittelt oder gespeichert. Wenn Sie uns
+                anrufen, verarbeiten wir Ihre Kontaktdaten und den Inhalt Ihrer Anfrage zur
                 Beantwortung und Terminvereinbarung (Art. 6 Abs. 1 lit. b DSGVO bei
                 vorvertraglichen Anfragen, sonst Art. 6 Abs. 1 lit. f DSGVO).
                 Wir löschen Anfragen, sobald sie für die Bearbeitung nicht mehr benötigt
                 werden, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.
-                Bei Nutzung von WhatsApp verarbeitet auch der Anbieter Ihre Daten nach
-                dessen eigenen Datenschutzbestimmungen. Sie können stattdessen E-Mail
-                oder Telefon wählen.
               </p>
             </section>
 
@@ -118,7 +114,7 @@ export default function DatenschutzPage() {
               <p className="mt-2">
                 Je nach Nutzung erhalten unser Hostinganbieter, Zahlungs- und
                 Versanddienstleister sowie die oben genannten Anbieter Daten, soweit dies
-                für ihre jeweilige Leistung erforderlich ist. Bei Google, WhatsApp und Stripe
+                für ihre jeweilige Leistung erforderlich ist. Bei Google und Stripe
                 kann eine Verarbeitung außerhalb des Europäischen Wirtschaftsraums,
                 insbesondere in den USA, stattfinden. Die Anbieter informieren über
                 ihre jeweiligen Übermittlungsgrundlagen und Schutzmaßnahmen in ihren

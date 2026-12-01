@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { brand } from "@/brand.config";
 import { Icon, type IconName } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
 import { PromiseSection } from "@/components/home/PromiseSection";
@@ -11,6 +12,8 @@ export const metadata: Metadata = {
     "Fußanalyse mit Druckmessplatte, Einlagen nach Maß, Bootfitting seit 2006, Reparaturen und Schneeschuh-Verleih in Scheffau am Wilden Kaiser – für Kundinnen und Kunden aus Söll, Ellmau, Kufstein und Wörgl.",
 };
 
+const tel = `tel:${brand.contact.phone.replace(/\s+/g, "")}`;
+
 type Service = {
   id: string;
   icon: IconName;
@@ -18,7 +21,8 @@ type Service = {
   intro: string;
   points?: { h: string; p: string }[];
   image?: { src: string; alt: string; position?: string };
-  extra?: string;
+  /** Leistung nur nach telefonischer Terminvereinbarung */
+  appointment?: boolean;
 };
 
 const services: Service[] = [
@@ -49,10 +53,11 @@ const services: Service[] = [
   },
   {
     id: "einlagen",
+    appointment: true,
     icon: "insole",
     title: "Einlagen nach Maß",
     intro:
-      "Einlagen entlasten die Gelenke beim Sport und unterstützen die Muskulatur. Gerade geschlossene Skischuh-Schnallen erhöhen den Druck auf den Fuß – Krämpfe oder Fußsohlenbrennen können die Folge sein. Mit der richtigen Einlage beugen Sie dem vor. Sporteinlagen fertigen wir auch für Business- und Festschuhe.",
+      "Einlagen entlasten die Gelenke beim Sport und unterstützen die Muskulatur. Gerade geschlossene Skischuh-Schnallen erhöhen den Druck auf den Fuß – Krämpfe oder Fußsohlenbrennen können die Folge sein. Mit der richtigen Einlage beugen Sie dem vor. Sporteinlagen fertigen wir auch für Business- und Freizeitschuhe.",
     image: {
       src: "/images/service-einlagen-anpassen.webp",
       alt: "Eine Einlage wird in der Werkstatt angepasst",
@@ -61,6 +66,7 @@ const services: Service[] = [
   },
   {
     id: "bootfitting",
+    appointment: true,
     icon: "ski",
     title: "Bootfitting",
     intro:
@@ -98,7 +104,7 @@ const services: Service[] = [
     icon: "snowshoe",
     title: "Schneeschuh-Verleih",
     intro:
-      "Schneeschuhe und Stöcke für Touren rund um den Wilden Kaiser – zum Ausleihen oder Kaufen. Mit der Wilder Kaiser GuestCard erhalten Sie 10 % Ermäßigung.",
+      "Schneeschuhe und Stöcke für Touren rund um den Wilden Kaiser – zum Ausleihen oder Kaufen. Mit der Wilder Kaiser GuestCard erhalten Sie 10 % Rabatt auf den Verleih (nicht auf Einkäufe).",
     image: {
       src: "/images/hero-schneeschuh-wilder-kaiser.jpg",
       alt: "Schneeschuhwanderung vor dem Wilden Kaiser",
@@ -169,6 +175,21 @@ export default function BeratungServicePage() {
               <p className="m-0 max-w-[640px] text-base leading-relaxed text-text">
                 {s.intro}
               </p>
+              {s.appointment && (
+                <p className="m-0 flex max-w-[640px] items-start gap-3 rounded-2xl bg-stein-2 p-4 text-[15px] leading-relaxed text-nachtblau">
+                  <span className="mt-0.5 shrink-0 text-linkblau">
+                    <Icon name="calendar" size={22} />
+                  </span>
+                  <span>
+                    <b>Nur mit Termin.</b> Bitte vereinbaren Sie vorher
+                    telefonisch einen Termin unter{" "}
+                    <a href={tel} className="whitespace-nowrap font-extrabold underline">
+                      {brand.contact.phoneDisplay}
+                    </a>
+                    .
+                  </span>
+                </p>
+              )}
               {s.points && (
                 <ul className="m-0 flex list-none flex-col gap-4 p-0">
                   {s.points.map((pt) => (
@@ -283,11 +304,11 @@ export default function BeratungServicePage() {
 
       <div className="page-x flex flex-wrap gap-3 py-12 lg:py-16">
         <a
-          href="#termin"
+          href={tel}
           className="flex h-14 items-center gap-2.5 rounded-full bg-logogelb px-7 font-extrabold text-nachtblau hover:brightness-95"
         >
-          <Icon name="calendar" size={20} />
-          Termin anfragen
+          <Icon name="phone" size={20} />
+          Termin vereinbaren: {brand.contact.phoneDisplay}
         </a>
         <Link
           href="/sortiment"

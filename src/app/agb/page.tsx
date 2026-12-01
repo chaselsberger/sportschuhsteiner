@@ -77,12 +77,6 @@ export default function AgbPage() {
                 Steuerberatung).
               </p>
             </section>
-            <section>
-              <h2 className="text-lg font-extrabold text-nachtblau">
-                6. Widerrufsrecht
-              </h2>
-              <p className="mt-2">Siehe eigene Widerrufsbelehrung.</p>
-            </section>
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 import { brand } from "@/brand.config";
 import { type Product, euro } from "@/lib/product-types";
 import { BottomSheet } from "../BottomSheet";
@@ -8,14 +8,12 @@ import { Icon } from "../Icon";
 
 /**
  * Kaufen (Stripe Checkout, Menge immer 1 – Einzelstück) / Reservieren
- * (Paar wird per WhatsApp, E-Mail oder Anruf zurückgelegt).
+ * (Paar wird telefonisch zurückgelegt).
  */
 export function ProductActions({ product }: { product: Product }) {
   const [open, setOpen] = useState<null | "reservieren">(null);
-  const [name, setName] = useState("");
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const id = useId();
   const [checkoutAbgebrochen, setCheckoutAbgebrochen] = useState(false);
 
   useEffect(() => {
@@ -49,18 +47,6 @@ export function ProductActions({ product }: { product: Product }) {
     }
   }
 
-  const message = [
-    `Reservierung – ${brand.name}`,
-    `${product.brand} ${product.model}, Gr. ${product.size} (${euro(product.price)})`,
-    name && `Name: ${name}`,
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  const whatsapp = `https://wa.me/${brand.contact.whatsapp}?text=${encodeURIComponent(message)}`;
-  const mail = `mailto:${brand.contact.email}?subject=${encodeURIComponent(
-    `Reservierung ${product.brand} ${product.model} Gr. ${product.size}`,
-  )}&body=${encodeURIComponent(message)}`;
 
   return (
     <>
@@ -186,46 +172,12 @@ export function ProductActions({ product }: { product: Product }) {
               {euro(product.price)}
             </span>
           </div>
-          <div className="flex flex-col gap-1.5">
-            <label
-              htmlFor={`${id}-name`}
-              className="text-[13px] font-extrabold text-nachtblau"
-            >
-              Ihr Name
-            </label>
-            <input
-              id={`${id}-name`}
-              type="text"
-              autoComplete="name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="h-[52px] rounded-xl border border-formrand bg-white px-4 text-base"
-            />
-          </div>
-          <div className="flex flex-col gap-2.5 sm:flex-row">
-            <a
-              href={whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full bg-[#1f7a4a] font-extrabold text-white"
-            >
-              <Icon name="whatsapp" size={20} />
-              Per WhatsApp
-            </a>
-            <a
-              href={mail}
-              className="flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full border-2 border-nachtblau font-extrabold text-nachtblau"
-            >
-              <Icon name="mail" size={20} />
-              Per E-Mail
-            </a>
-          </div>
           <a
             href={`tel:${brand.contact.phone.replace(/\s+/g, "")}`}
-            className="flex items-center justify-center gap-2 text-sm font-extrabold"
+            className="flex h-[52px] items-center justify-center gap-2 rounded-full bg-logogelb font-extrabold text-nachtblau"
           >
-            <Icon name="phone" size={18} />
-            Oder anrufen: {brand.contact.phoneDisplay}
+            <Icon name="phone" size={20} />
+            Telefonisch reservieren: {brand.contact.phoneDisplay}
           </a>
         </div>
       </BottomSheet>

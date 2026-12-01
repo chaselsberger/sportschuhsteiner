@@ -67,6 +67,10 @@ entfernen) und Schritte 2–3 wiederholen.
       mehr online, Preise und Fotos aktuell.
 - [ ] **Testkauf** einmal komplett durchspielen (Produkt-Kauf und
       Gutschein-Kauf), inkl. Bestätigungsmail und PDF-Gutschein.
+- [ ] **Widerrufsbelehrung und Rückgabe-Seite neu anlegen**: Die Unterseite
+      `/widerruf` (inkl. Footer-Link „Rückgabe“, Sitemap-Eintrag, AGB-Punkt 6)
+      wurde entfernt, weil der Shop nicht live geht. Bei Reaktivierung ist für
+      den Fernabsatz eine Widerrufsbelehrung rechtlich nötig (siehe Git-Historie).
 - [ ] Diese Checkliste danach als erledigt markieren bzw. Punkte streichen.
 
 ## Wo der Schalter überall wirkt (für spätere Änderungen)

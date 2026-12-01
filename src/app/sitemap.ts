@@ -13,7 +13,6 @@ const staticRoutes = [
   "impressum",
   "datenschutz",
   "agb",
-  "widerruf",
   "versand-rueckgabe",
   "barrierefreiheit",
   "cookie-einstellungen",

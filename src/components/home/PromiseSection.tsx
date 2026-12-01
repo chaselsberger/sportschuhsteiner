@@ -19,14 +19,14 @@ export function PromiseSection() {
             </h2>
             <p className="m-0 text-lg leading-relaxed text-hellblau">
               Eine gute Beratung dauert so lange, wie sie dauert. Deshalb
-              empfehlen wir einen Termin – dann gehört die Zeit ganz Ihnen.
+              vereinbaren wir Termine telefonisch – dann gehört die Zeit ganz Ihnen.
             </p>
             <a
               href="#termin"
               className="mt-2 flex h-[54px] items-center gap-2.5 self-start rounded-full bg-logogelb px-[26px] text-base font-extrabold text-nachtblau hover:brightness-95"
             >
               <Icon name="calendar" size={20} />
-              Termin anfragen
+              Termin vereinbaren
             </a>
           </div>
           <div className="relative h-[300px] flex-1 overflow-hidden rounded-3xl bg-black">

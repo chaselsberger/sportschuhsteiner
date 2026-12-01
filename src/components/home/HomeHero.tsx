@@ -39,7 +39,7 @@ export function HomeHero() {
             className="flex h-[54px] items-center justify-center gap-2.5 rounded-full bg-logogelb px-7 text-base font-extrabold text-nachtblau hover:brightness-95 lg:h-14"
           >
             <Icon name="calendar" size={20} />
-            Beratungstermin buchen
+            Beratungstermin vereinbaren
           </a>
           <Link
             href="/shop"
@@ -70,7 +70,7 @@ export function HomeHero() {
               Schneeschuh-Verleih
             </span>
             <span className="text-[13px] text-text-muted">
-              10 % mit Wilder Kaiser GuestCard
+              10 % Rabatt auf den Verleih mit GuestCard
             </span>
           </span>
         </div>

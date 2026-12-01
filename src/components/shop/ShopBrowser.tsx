@@ -253,15 +253,16 @@ export function ShopBrowser({ products }: { products: Product[] }) {
           Nichts dabei{size ? ` in ${size}` : ""}?
         </p>
         <p className="m-0 text-[15px] leading-relaxed text-hellblau">
-          Schreiben Sie uns, wonach Sie suchen. Wir melden uns mit einem
-          passenden Vorschlag.
+          Rufen Sie uns an und sagen Sie, wonach Sie suchen. Wir machen Ihnen
+          gerne einen passenden Vorschlag.
         </p>
       </div>
       <a
-        href={`mailto:${brand.contact.email}?subject=${encodeURIComponent(`Anfrage${size ? ` Gr. ${size}` : ""}`)}`}
+        href={`tel:${brand.contact.phone.replace(/\s+/g, "")}`}
         className="flex h-[52px] items-center justify-center gap-2.5 rounded-full bg-logogelb px-5 font-extrabold text-nachtblau hover:brightness-95"
       >
-        Anfrage senden
+        <Icon name="phone" size={20} />
+        {brand.contact.phoneDisplay}
       </a>
     </div>
   );

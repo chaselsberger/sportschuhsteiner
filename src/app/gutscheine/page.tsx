@@ -15,9 +15,7 @@ export const metadata: Metadata = {
 const valueAmounts = ["€ 25", "€ 50", "€ 100", "Freier Betrag"];
 const services = ["Fußanalyse", "Einlagen nach Maß", "Bootfitting"];
 
-const mailto = `mailto:${brand.contact.email}?subject=${encodeURIComponent("Gutschein-Anfrage")}&body=${encodeURIComponent(
-  "Ich möchte gerne einen Gutschein bestellen:\n\nBetrag bzw. Leistung: \nFür (Name): \nWidmung: \nZustellung (PDF per E-Mail / gedruckt zum Abholen / per Post): \n",
-)}`;
+const tel = `tel:${brand.contact.phone.replace(/\s+/g, "")}`;
 
 /** Gutschein-Motiv in den Markenfarben: Logo-Berg, Grat-Linie, Schuh-Icon */
 function VoucherVisual() {
@@ -103,11 +101,11 @@ export default function GutscheinePage() {
               </Link>
             ) : (
               <a
-                href={mailto}
+                href={tel}
                 className="flex h-14 w-fit items-center gap-2.5 rounded-full bg-logogelb px-7 font-extrabold text-nachtblau hover:brightness-95"
               >
-                <Icon name="mail" size={20} />
-                Gutschein anfragen
+                <Icon name="phone" size={20} />
+                Gutschein bestellen: {brand.contact.phoneDisplay}
               </a>
             )}
           </div>
@@ -182,7 +180,7 @@ export default function GutscheinePage() {
             <p className="m-0 max-w-[620px] text-base leading-relaxed text-hellblau">
               {brand.shopEnabled
                 ? "Betrag wählen, sicher mit Stripe bezahlen, Gutschein direkt als PDF erhalten. Für Leistungsgutscheine bestätigen wir jede Bestellung persönlich."
-                : "Der Online-Kauf ist derzeit nicht verfügbar. Schreiben Sie uns Betrag und Wunschtermin – wir bestätigen jede Bestellung persönlich."}
+                : "Der Online-Kauf ist derzeit nicht verfügbar. Rufen Sie uns an – wir nehmen Ihre Gutschein-Bestellung persönlich entgegen."}
             </p>
           </div>
           <div className="flex shrink-0 flex-col gap-3 self-start sm:flex-row lg:self-auto">
@@ -196,13 +194,13 @@ export default function GutscheinePage() {
               </a>
             )}
             <a
-              href={mailto}
+              href={tel}
               className="flex h-14 items-center gap-2.5 rounded-full border-2 border-white px-7 font-extrabold text-white hover:bg-white/10"
             >
-              <Icon name="mail" size={20} />
+              <Icon name="phone" size={20} />
               {brand.shopEnabled
-                ? "Leistungsgutschein anfragen"
-                : "Gutschein anfragen"}
+                ? `Leistungsgutschein: ${brand.contact.phoneDisplay}`
+                : `Gutschein bestellen: ${brand.contact.phoneDisplay}`}
             </a>
           </div>
         </div>
