@@ -28,6 +28,67 @@ const descriptions: Record<(typeof categories)[number]["slug"], string> = {
     "Spüren, worauf man sich bewegt: gesunde Füße und guter Grip mit hochwertigen Barfußschuhen für Erwachsene und Kinder.",
 };
 
+// Texte zu den einzelnen Schuharten, übernommen von der alten Seite
+// (sport-schuh-steiner.at/produkte/…) und auf die Sie-Anrede umgestellt.
+// Kategorien ohne Eintrag (z. B. Schneeschuhe) zeigen nur „Beratung zuerst“.
+const details: Partial<
+  Record<
+    (typeof categories)[number]["slug"],
+    { heading: string; paragraphs: string[] }
+  >
+> = {
+  laufschuhe: {
+    heading: "Das Fundament für Ihr Laufgefühl",
+    paragraphs: [
+      "Die Wahl des richtigen Laufschuhs hängt entscheidend davon ab, ob Sie vorwiegend im Gelände oder auf der Straße unterwegs sind. Um die optimale Druckverteilung zu ermitteln, setzen wir modernste Technologie ein – unsere Druckmessplatte liefert präzise Analysen für bestmögliche Ergebnisse.",
+      "Gerade bei klassischen Laufschuhen ist eine individuelle Passform entscheidend. Ziel ist es, Ihr Laufgefühl zu verbessern und gleichzeitig Beschwerden im Bereich der Gelenke vorzubeugen.",
+      "Wir führen eine breite Auswahl an hochwertigen Marken wie Inov8, Scarpa, Saucony, Tecnica, Craft, NNormal, New Balance und 361°.",
+    ],
+  },
+  trailschuhe: {
+    heading: "Trittsicher auf unebenem Untergrund",
+    paragraphs: [
+      "Im Trailrunning ist das Sohlenprofil ein wesentlicher Faktor – es sorgt für Stabilität und Trittsicherheit auf unebenem Untergrund. Am Ende gilt: Es kommt auf Ihr Fundament an.",
+      "Wir führen eine breite Auswahl an hochwertigen Marken wie Inov8, Scarpa, Saucony, Tecnica, Craft, NNormal, New Balance und 361° – für jedes Laufabenteuer den passenden Schuh.",
+    ],
+  },
+  wanderschuhe: {
+    heading: "Bestens zu Fuß – bei jedem Sport",
+    paragraphs: [
+      "Schon beim normalen Gehen lastet das 3,5-Fache des eigenen Körpergewichts auf dem Knie, um ein Vielfaches mehr ist es beim strammen Walken oder Joggen. Deshalb kommt es auf eine optimale Passform an, um die Gelenke durch Fehlstellungen oder Vermeidungshaltung aufgrund von Schmerzen nicht zusätzlich zu belasten.",
+      "Wir bieten eine große Auswahl an hochwertigen Schuhen, die im Profil auf die jeweilige Aktivität sowie auf den persönlichen Leistungslevel abgestimmt sind. Damit wir auch wirklich den perfekten Schuh finden, nutzen wir die neueste Analysesoftware und Technik – mit der derzeit besten Computersoftware am Markt.",
+    ],
+  },
+  skischuhe: {
+    heading: "Sitzt wie eine Eins",
+    paragraphs: [
+      "Ein Skischuh hat vor allem eins zu leisten: optimalen Halt geben – ohne einzuengen! Hier kommt es auf die ideale Kraftübertragung über den Schuh auf die Skier an. Und je besser der Schuh sitzt, desto besser sitzt auch die Fahrtechnik.",
+      "Mit unserem langjährigen Know-how in Sachen individueller Fußanalyse und Boot-Fitting wedeln Sie komfortabel über die Pisten. Neben klassischen Alpin-Skischuhen verfügen wir über eine Spitzenauswahl an Rennmodellen für rasante Schwünge.",
+    ],
+  },
+  skitourenschuhe: {
+    heading: "Mit Hightech auf Hochtouren",
+    paragraphs: [
+      "Möchten Sie schnell sein oder genießen? Wir haben den Tourenskischuh, der Sie schmerzfrei nach oben bringt.",
+    ],
+  },
+  berufsschuhe: {
+    heading: "Hochleistung @ Work",
+    paragraphs: [
+      "Unsere Sicherheits- und Arbeitsschuhe von HAIX und Diadora wählen wir perfekt für Ihre Bedürfnisse und Ihre Berufsgruppe aus. Gerne veranstalten wir in Ihrer Firma einen individuellen Probiertag.",
+      "Alle passen perfekt – aber welcher passt zu Ihnen? Egal ob am Bau, in der Werkstatt oder in der Produktion: Wir haben für alle Macher, Erschaffer und Handwerkshelden den passenden Sicherheitsschuh.",
+    ],
+  },
+  barfussschuhe: {
+    heading: "Barfuß durch die Welt",
+    paragraphs: [
+      "Über Äste, Steine, Wiesenwege, durch Waldboden, Moos oder am Weg zum Einkaufen: Ein Barfußschuh ist treuer Begleiter auf den meisten Wegen. Komfortabel und dazu auch ein Training für den ganzen Körper.",
+      "Die anatomisch geformte Zehenbox gibt Raum und Platz, um verschiedensten Fehlstellungen der Füße vorzubeugen. Die flache Sohle beugt Sehnenverkürzungen vor.",
+      "Qualität bieten die Marken Xero Shoes, Meindl, Five Fingers, Inov8 und unsere Lieblingsschuhe von Leguano.",
+    ],
+  },
+};
+
 const tel = `tel:${brand.contact.phone.replace(/\s+/g, "")}`;
 
 export const dynamic = "force-dynamic";
@@ -51,7 +112,8 @@ export default async function KategoriePage({
   const cat = categories.find((c) => c.slug === kategorie);
   if (!cat) notFound();
 
-  const needsAppointment = appointmentRequiredCategories.includes(cat.slug);
+  const detail = details[cat.slug];
+  const needsAppointment =appointmentRequiredCategories.includes(cat.slug);
 
   const products = brand.shopEnabled
     ? await getPublishedProductsByCategory(cat.shop, 4)
@@ -84,7 +146,24 @@ export default async function KategoriePage({
           <span className="text-linkblau">
             <Icon name={cat.icon} size={44} />
           </span>
-          <h2 className="t-h3 text-nachtblau">Beratung zuerst</h2>
+          {detail && (
+            <>
+              <h2 className="t-h3 text-nachtblau">{detail.heading}</h2>
+              {detail.paragraphs.map((text) => (
+                <p
+                  key={text}
+                  className="m-0 text-base leading-relaxed text-text-muted"
+                >
+                  {text}
+                </p>
+              ))}
+            </>
+          )}
+          {detail ? (
+            <h3 className="t-h4 mt-2 text-nachtblau">Beratung zuerst</h3>
+          ) : (
+            <h2 className="t-h3 text-nachtblau">Beratung zuerst</h2>
+          )}
           <p className="m-0 text-base leading-relaxed text-text-muted">
             Welcher Schuh passt, zeigt sich am Fuß – nicht im Katalog. Wir
             messen, beraten und passen an, damit Sie mit einem Paar nach Hause
