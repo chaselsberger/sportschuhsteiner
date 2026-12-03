@@ -24,6 +24,7 @@ export type IconName =
   | "work"
   | "barefoot"
   | "insole"
+  | "accessory"
   // Leistungen
   | "footscan"
   | "repair"
@@ -108,6 +109,14 @@ const paths: Record<IconName, React.ReactNode> = {
   work: null,
   barefoot: null,
   insole: footprint,
+  // Sport-/Skibrille mit Steg und Bügeln
+  accessory: (
+    <>
+      <rect x="4" y="17" width="16" height="13" rx="5" />
+      <rect x="28" y="17" width="16" height="13" rx="5" />
+      <path d="M20 22c2.5-2 5.5-2 8 0M4 21l-1-5M44 21l1-5" />
+    </>
+  ),
   footscan: (
     <>
       <rect x="5" y="14" width="38" height="22" rx="4" />

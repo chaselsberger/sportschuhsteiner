@@ -153,6 +153,16 @@ export const categories = [
     image: "/images/kategorie-barfuss.jpg",
     position: "50% 50%",
   },
+  {
+    // Kein Shop-Filter (shop: null): Zubehör ist nur im Laden erhältlich,
+    // bis eine eigene Shop-Kategorie in der Datenbank angelegt ist.
+    slug: "zubehoer",
+    label: "Zubehör",
+    icon: "accessory",
+    shop: null,
+    image: "/images/service-einlagen-anpassen.webp",
+    position: "50% 35%",
+  },
 ] as const;
 
 /**

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { appointmentRequiredCategories, brand, categories } from "@/brand.config";
@@ -27,6 +28,8 @@ const descriptions: Record<(typeof categories)[number]["slug"], string> = {
     "Berufsschuhe für Post, Gastronomie und Pflege – den ganzen Tag bequem und sicher auf den Beinen.",
   barfussschuhe:
     "Spüren, worauf man sich bewegt: gesunde Füße und guter Grip mit hochwertigen Barfußschuhen für Erwachsene und Kinder.",
+  zubehoer:
+    "Alles rund um Fuß und Schuh: Bandagen, Einlagen, Glorify-Brillen und mehr – neu auch mit Ski~Mojo für entspannteres Skifahren.",
 };
 
 // Texte zu den einzelnen Schuharten, übernommen von der alten Seite
@@ -88,7 +91,16 @@ const details: Partial<
       "Qualität bieten die Marken Xero Shoes, Meindl, Five Fingers, Inov8 und unsere Lieblingsschuhe von Leguano.",
     ],
   },
+  zubehoer: {
+    heading: "Das Extra, das den Unterschied macht",
+    paragraphs: [
+      "Manchmal fehlt zum perfekten Tag nur das passende Detail: Bandagen für zusätzlichen Halt, Einlagen für ein besseres Fußgefühl, Sonnen- und Skibrillen von Glorify für klare Sicht am Berg.",
+      "Dazu führen wir weiteres Zubehör rund um Schuh und Bewegung, zum Beispiel Rucksäcke, Wander- und Tourenstöcke oder Halluxsocken. Fragen Sie uns einfach, was zu Ihrem Vorhaben passt.",
+    ],
+  },
 };
+
+const skiMojoUrl = "https://www.ski-mojo.com";
 
 const tel = `tel:${brand.contact.phone.replace(/\s+/g, "")}`;
 
@@ -116,9 +128,11 @@ export default async function KategoriePage({
   const detail = details[cat.slug];
   const needsAppointment =appointmentRequiredCategories.includes(cat.slug);
 
-  const products = brand.shopEnabled
-    ? await getPublishedProductsByCategory(cat.shop, 4)
-    : [];
+  const products =
+    brand.shopEnabled && cat.shop
+      ? await getPublishedProductsByCategory(cat.shop, 4)
+      : [];
+  const isAccessory = cat.slug === "zubehoer";
 
   return (
     <>
@@ -133,80 +147,133 @@ export default async function KategoriePage({
         leadKey={`kategorie.${cat.slug}.lead`}
       />
 
-      <section className="page-x flex flex-col gap-8 py-10 lg:flex-row lg:gap-14 lg:py-16">
-        <div className="relative h-[260px] overflow-hidden rounded-3xl lg:h-[420px] lg:w-[55%] lg:shrink-0">
-          <EditableImage
-            k={`kategorie.${cat.slug}.bild`}
-            src={cat.image}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 55vw, 100vw"
-            className="object-cover"
-            style={{ objectPosition: cat.position }}
-          />
-        </div>
-        <div className="flex flex-1 flex-col justify-center gap-4">
-          <span className="text-linkblau">
-            <Icon name={cat.icon} size={44} />
-          </span>
-          {detail && (
-            <>
-              <h2 className="t-h3 text-nachtblau">{detail.heading}</h2>
-              {detail.paragraphs.map((text, i) => (
+      <section className="page-x py-10 lg:py-16">
+        {/* Bild mit festem Seitenverhältnis 4:3 (Zuschnitt der Uploads ebenfalls
+            4:3, siehe lib/photo-format.ts): Der Ausschnitt bleibt auf jedem
+            Bildschirm gleich, nur die Größe skaliert. Das Bild bleibt beim
+            Scrollen oben stehen, wenn der Text länger ist. */}
+        <div className="grid max-w-[1400px] gap-8 lg:grid-cols-2 lg:items-start lg:gap-14">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-stein lg:sticky lg:top-28">
+            <EditableImage
+              k={`kategorie.${cat.slug}.bild`}
+              src={cat.image}
+              alt=""
+              fill
+              sizes="(min-width: 1400px) 672px, (min-width: 1024px) 48vw, 100vw"
+              className="object-cover"
+              style={{ objectPosition: cat.position }}
+            />
+          </div>
+          <div className="flex max-w-[640px] flex-col gap-4">
+            <span className="text-linkblau">
+              <Icon name={cat.icon} size={44} />
+            </span>
+            {detail && (
+              <>
+                <h2 className="t-h3 text-nachtblau">{detail.heading}</h2>
+                {detail.paragraphs.map((text, i) => (
+                  <Editable
+                    key={text}
+                    k={`kategorie.${cat.slug}.absatz-${i + 1}`}
+                    className="m-0 text-base leading-relaxed text-text-muted"
+                  >
+                    {text}
+                  </Editable>
+                ))}
+              </>
+            )}
+            {isAccessory && (
+              <div className="mt-2 flex flex-col gap-3 rounded-2xl bg-stein-2 p-5 lg:p-6">
+                <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-stein">
+                  <EditableImage
+                    k="kategorie.zubehoer.skimojo-bild"
+                    src="/images/ski-mojo-skifahrer.webp"
+                    alt="Skifahrerinnen und Skifahrer mit Ski~Mojo am Hang"
+                    fill
+                    sizes="(min-width: 1024px) 592px, calc(100vw - 80px)"
+                    className="object-cover"
+                  />
+                </div>
+                <span className="w-fit rounded-full bg-logogelb px-3 py-1 text-[13px] font-extrabold text-nachtblau">
+                  Neu bei uns
+                </span>
+                <h3 className="m-0">
+                  <Image
+                    src="/images/ski-mojo-logo.png"
+                    alt="Ski~Mojo"
+                    width={379}
+                    height={93}
+                    className="h-auto w-[170px] lg:w-[200px]"
+                  />
+                </h3>
                 <Editable
-                  key={text}
-                  k={`kategorie.${cat.slug}.absatz-${i + 1}`}
+                  k="kategorie.zubehoer.skimojo"
                   className="m-0 text-base leading-relaxed text-text-muted"
                 >
-                  {text}
+                  Ski~Mojo ist ein mechanisches System mit einstellbaren Federn,
+                  das an beiden Beinen getragen und am Skischuh eingehängt wird.
+                  Laut Hersteller entlastet es die Beine beim Skifahren und
+                  verzögert die Ermüdung. Sprechen Sie uns gerne darauf an.
                 </Editable>
-              ))}
-            </>
-          )}
-          {detail ? (
-            <h3 className="t-h4 mt-2 text-nachtblau">Beratung zuerst</h3>
-          ) : (
-            <h2 className="t-h3 text-nachtblau">Beratung zuerst</h2>
-          )}
-          <Editable
-            k={`kategorie.${cat.slug}.beratung`}
-            className="m-0 text-base leading-relaxed text-text-muted"
-          >
-            Welcher Schuh passt, zeigt sich am Fuß – nicht im Katalog. Wir
-            messen, beraten und passen an, damit Sie mit einem Paar nach Hause
-            gehen, das wirklich sitzt.
-          </Editable>
-          {needsAppointment && (
-            <p className="m-0 flex items-start gap-3 rounded-2xl bg-stein-2 p-4 text-[15px] leading-relaxed text-nachtblau">
-              <span className="mt-0.5 shrink-0 text-linkblau">
-                <Icon name="calendar" size={22} />
-              </span>
-              <span>
-                <b>Nur mit Termin.</b> Bitte vereinbaren Sie vorher telefonisch
-                einen Termin unter{" "}
-                <a href={tel} className="whitespace-nowrap font-extrabold underline">
-                  {brand.contact.phoneDisplay}
+                <a
+                  href={skiMojoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-fit items-center gap-2 font-extrabold text-linkblau underline"
+                >
+                  <span>
+                    Mehr zu <span className="whitespace-nowrap">Ski~Mojo</span>{" "}
+                    auf ski-mojo.com
+                  </span>{" "}
+                  <Icon name="arrow" size={18} />
                 </a>
-                .
-              </span>
-            </p>
-          )}
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={tel}
-              className="flex h-[52px] items-center gap-2.5 rounded-full bg-logogelb px-6 font-extrabold text-nachtblau hover:brightness-95"
+              </div>
+            )}
+            {detail ? (
+              <h3 className="t-h4 mt-2 text-nachtblau">{isAccessory ? "Beratung vor Ort" : "Beratung zuerst"}</h3>
+            ) : (
+              <h2 className="t-h3 text-nachtblau">Beratung zuerst</h2>
+            )}
+            <Editable
+              k={`kategorie.${cat.slug}.beratung`}
+              className="m-0 text-base leading-relaxed text-text-muted"
             >
-              <Icon name="phone" size={20} />
-              {needsAppointment
-                ? `Termin vereinbaren: ${brand.contact.phoneDisplay}`
-                : `Jetzt anrufen: ${brand.contact.phoneDisplay}`}
-            </a>
-            <Link
-              href="/sortiment"
-              className="flex h-[52px] items-center gap-2.5 rounded-full border-2 border-nachtblau px-6 font-extrabold text-nachtblau hover:bg-white"
-            >
-              Alle Kategorien
-            </Link>
+              {isAccessory
+                ? "Was Sie wirklich brauchen, zeigt sich im Gespräch. Kommen Sie vorbei, wir probieren gemeinsam aus, was zu Ihnen, Ihrem Fuß und Ihrem Sport passt."
+                : "Welcher Schuh passt, zeigt sich am Fuß – nicht im Katalog. Wir messen, beraten und passen an, damit Sie mit einem Paar nach Hause gehen, das wirklich sitzt."}
+            </Editable>
+            {needsAppointment && (
+              <p className="m-0 flex items-start gap-3 rounded-2xl bg-stein-2 p-4 text-[15px] leading-relaxed text-nachtblau">
+                <span className="mt-0.5 shrink-0 text-linkblau">
+                  <Icon name="calendar" size={22} />
+                </span>
+                <span>
+                  <b>Nur mit Termin.</b> Bitte vereinbaren Sie vorher telefonisch
+                  einen Termin unter{" "}
+                  <a href={tel} className="whitespace-nowrap font-extrabold underline">
+                    {brand.contact.phoneDisplay}
+                  </a>
+                  .
+                </span>
+              </p>
+            )}
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={tel}
+                className="flex h-[52px] items-center gap-2.5 rounded-full bg-logogelb px-6 font-extrabold text-nachtblau hover:brightness-95"
+              >
+                <Icon name="phone" size={20} />
+                {needsAppointment
+                  ? `Termin vereinbaren: ${brand.contact.phoneDisplay}`
+                  : `Jetzt anrufen: ${brand.contact.phoneDisplay}`}
+              </a>
+              <Link
+                href="/sortiment"
+                className="flex h-[52px] items-center gap-2.5 rounded-full border-2 border-nachtblau px-6 font-extrabold text-nachtblau hover:bg-white"
+              >
+                Alle Kategorien
+              </Link>
+            </div>
           </div>
         </div>
       </section>

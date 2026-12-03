@@ -10,7 +10,7 @@ import { BrandBand } from "@/components/home/VisitSection";
 export const metadata: Metadata = {
   title: "Sortiment",
   description:
-    "Lauf-, Trail-, Berg- und Wanderschuhe, Ski- und Skitourenschuhe, Schneeschuhe, Berufsschuhe und Barfußschuhe – beraten und angepasst in Scheffau am Wilden Kaiser.",
+    "Lauf-, Trail-, Berg- und Wanderschuhe, Ski- und Skitourenschuhe, Schneeschuhe, Berufsschuhe und Barfußschuhe sowie Zubehör wie Bandagen, Einlagen, Brillen und Ski~Mojo – beraten und angepasst in Scheffau am Wilden Kaiser.",
 };
 
 export default function SortimentPage() {
@@ -55,6 +55,14 @@ export default function SortimentPage() {
             </li>
           ))}
         </ul>
+        <p className="mx-auto mt-6 flex w-fit max-w-full items-center gap-3 rounded-full bg-stein-2 px-5 py-3 text-[15px] leading-snug text-nachtblau lg:mt-10 lg:px-6 lg:text-base">
+          <span className="flex shrink-0 text-linkblau">
+            <Icon name="ruler" size={24} />
+          </span>
+          <Editable as="span" k="sortiment.uebergroessen" className="font-extrabold">
+            Übergrößen erhältlich – bis Gr. 52
+          </Editable>
+        </p>
       </section>
 
       <BrandBand />
