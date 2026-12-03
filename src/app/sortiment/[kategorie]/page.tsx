@@ -184,16 +184,6 @@ export default async function KategoriePage({
             )}
             {isAccessory && (
               <div className="mt-2 flex flex-col gap-3 rounded-2xl bg-stein-2 p-5 lg:p-6">
-                <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-stein">
-                  <EditableImage
-                    k="kategorie.zubehoer.skimojo-bild"
-                    src="/images/ski-mojo-skifahrer.webp"
-                    alt="Skifahrerinnen und Skifahrer mit Ski~Mojo am Hang"
-                    fill
-                    sizes="(min-width: 1024px) 592px, calc(100vw - 80px)"
-                    className="object-cover"
-                  />
-                </div>
                 <span className="w-fit rounded-full bg-logogelb px-3 py-1 text-[13px] font-extrabold text-nachtblau">
                   Neu bei uns
                 </span>

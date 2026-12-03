@@ -12,6 +12,7 @@ const staticCredits = [
   "Manuel Bialucha",
   "Tobias Knaubert",
   "Mathäus Gartner / TVB Wilder Kaiser",
+  "Ski~Mojo",
 ];
 
 export default async function ImpressumPage() {

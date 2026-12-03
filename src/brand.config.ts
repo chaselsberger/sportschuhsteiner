@@ -160,8 +160,8 @@ export const categories = [
     label: "Zubehör",
     icon: "accessory",
     shop: null,
-    image: "/images/service-einlagen-anpassen.webp",
-    position: "50% 35%",
+    image: "/images/ski-mojo-skifahrer.webp",
+    position: "50% 50%",
   },
 ] as const;
 
