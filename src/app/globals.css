@@ -115,21 +115,23 @@
     text-transform: uppercase;
   }
 
-  /* Seitenrand wie im Entwurf: 16 px Mobil, 64 px ab Desktop */
+  /* Seitenrand wie im Entwurf: 16 px Mobil, 64 px ab Desktop.
+     Der Inhalt ist auf 1440 px (inkl. Rand) begrenzt und mittig ausgerichtet;
+     Hintergründe (Header, Hero, Footer) laufen weiterhin über die volle Breite. */
   .page-x {
-    padding-left: 1rem;
-    padding-right: 1rem;
+    --page-pad: 1rem;
+    --page-max: 1440px;
+    padding-left: max(var(--page-pad), calc((100% - var(--page-max)) / 2 + var(--page-pad)));
+    padding-right: max(var(--page-pad), calc((100% - var(--page-max)) / 2 + var(--page-pad)));
   }
   @media (min-width: 640px) {
     .page-x {
-      padding-left: 2rem;
-      padding-right: 2rem;
+      --page-pad: 2rem;
     }
   }
   @media (min-width: 1024px) {
     .page-x {
-      padding-left: 4rem;
-      padding-right: 4rem;
+      --page-pad: 4rem;
     }
   }
 
