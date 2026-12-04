@@ -35,7 +35,7 @@ export function OpenStatusLive({
 
   if (variant === "pill") {
     return (
-      <p className="flex h-[34px] items-center gap-1.5 rounded-full border border-[#E3DDD0] bg-white px-3 text-xs font-extrabold text-nachtblau">
+      <p className="flex h-[34px] items-center gap-1.5 rounded-full border border-[#E3DDD0] bg-white px-3 text-[0.8125rem] font-extrabold text-nachtblau">
         {dot}
         {status.open
           ? `Offen bis ${status.until}`

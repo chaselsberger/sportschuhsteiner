@@ -48,7 +48,7 @@ export function AdminLoginForm({ onSuccess }: { onSuccess?: () => void }) {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={`${id}-email`} className="text-[13px] font-extrabold text-nachtblau">
+        <label htmlFor={`${id}-email`} className="text-[0.875rem] font-extrabold text-nachtblau">
           E-Mail
         </label>
         <input
@@ -62,7 +62,7 @@ export function AdminLoginForm({ onSuccess }: { onSuccess?: () => void }) {
         />
       </div>
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={`${id}-password`} className="text-[13px] font-extrabold text-nachtblau">
+        <label htmlFor={`${id}-password`} className="text-[0.875rem] font-extrabold text-nachtblau">
           Passwort
         </label>
         <input
@@ -75,7 +75,7 @@ export function AdminLoginForm({ onSuccess }: { onSuccess?: () => void }) {
           className="h-[52px] rounded-xl border border-formrand bg-white px-4 text-base"
         />
       </div>
-      {error && <p className="m-0 text-[13px] text-[#b3261e]">{error}</p>}
+      {error && <p className="m-0 text-[0.875rem] text-[#b3261e]">{error}</p>}
       <button
         type="submit"
         disabled={loading}

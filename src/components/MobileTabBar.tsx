@@ -17,7 +17,7 @@ const tabs: { href: string; label: string; icon: IconName }[] = [
 ];
 
 const itemClass =
-  "flex h-[60px] flex-1 flex-col items-center justify-center gap-[3px] text-[11px] font-extrabold";
+  "flex h-[60px] flex-1 flex-col items-center justify-center gap-[3px] text-[0.75rem] font-extrabold";
 
 /** Schwebende Leiste unten am Handy: Start, Sortiment, Shop, Termin, Menü */
 export function MobileTabBar() {

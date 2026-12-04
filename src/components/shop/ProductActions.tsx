@@ -53,7 +53,7 @@ export function ProductActions({ product }: { product: Product }) {
       {/* Desktop */}
       <div className="hidden flex-col gap-2.5 lg:flex">
         {checkoutAbgebrochen && (
-          <p className="m-0 rounded-xl bg-[#fff6e0] px-4 py-3 text-[13px] text-nachtblau">
+          <p className="m-0 rounded-xl bg-[#fff6e0] px-4 py-3 text-[0.875rem] text-nachtblau">
             Zahlung abgebrochen – Sie können es jederzeit erneut versuchen.
           </p>
         )}
@@ -61,7 +61,7 @@ export function ProductActions({ product }: { product: Product }) {
           type="button"
           onClick={handleKaufen}
           disabled={loading}
-          className="flex h-[60px] items-center justify-center gap-3 rounded-full bg-nachtblau text-[17px] font-extrabold text-white hover:bg-tiefblau disabled:opacity-60"
+          className="flex h-[60px] items-center justify-center gap-3 rounded-full bg-nachtblau text-[1.0625rem] font-extrabold text-white hover:bg-tiefblau disabled:opacity-60"
         >
           <Icon name={loading ? "loading" : "bag"} size={22} />
           {loading ? "Weiter zur Kasse …" : "Jetzt kaufen"}
@@ -85,7 +85,7 @@ export function ProductActions({ product }: { product: Product }) {
           </button>
         </div>
         {checkoutError && (
-          <p className="m-0 text-[13px] text-[#b3261e]">{checkoutError}</p>
+          <p className="m-0 text-[0.875rem] text-[#b3261e]">{checkoutError}</p>
         )}
         <button
           type="button"
@@ -95,7 +95,7 @@ export function ProductActions({ product }: { product: Product }) {
           <Icon name="store" size={22} />
           Reservieren &amp; im Geschäft anprobieren
         </button>
-        <p className="m-0 flex items-center justify-center gap-2 text-[13px] text-text-muted">
+        <p className="m-0 flex items-center justify-center gap-2 text-[0.875rem] text-text-muted">
           <span
             aria-hidden="true"
             className="pulse-dot inline-block h-2 w-2 rounded-full bg-[#58C878]"
@@ -110,12 +110,12 @@ export function ProductActions({ product }: { product: Product }) {
         style={{ paddingBottom: "calc(14px + env(safe-area-inset-bottom))" }}
       >
         {checkoutAbgebrochen && (
-          <p className="m-0 rounded-xl bg-[#fff6e0] px-3.5 py-2.5 text-[13px] text-nachtblau">
+          <p className="m-0 rounded-xl bg-[#fff6e0] px-3.5 py-2.5 text-[0.875rem] text-nachtblau">
             Zahlung abgebrochen – erneut versuchen?
           </p>
         )}
         {checkoutError && (
-          <p className="m-0 text-[13px] text-[#b3261e]">{checkoutError}</p>
+          <p className="m-0 text-[0.875rem] text-[#b3261e]">{checkoutError}</p>
         )}
         <div className="flex gap-2.5">
           <button
@@ -152,11 +152,11 @@ export function ProductActions({ product }: { product: Product }) {
         title="Paar reservieren"
       >
         <div className="flex flex-col gap-4">
-          <p className="m-0 text-[15px] leading-relaxed text-text-muted">
+          <p className="m-0 text-[0.9375rem] leading-relaxed text-text-muted">
             Wir legen Ihnen das Paar 48 Stunden kostenlos und unverbindlich
             zurück – anprobieren mit Beratung inklusive.
           </p>
-          <p className="m-0 text-[13px] leading-relaxed text-text-muted">
+          <p className="m-0 text-[0.875rem] leading-relaxed text-text-muted">
             Hinweis: Da es sich um ein Restposten-Einzelstück handelt, ist die
             Rückgabe ausgeschlossen.
           </p>

@@ -98,11 +98,11 @@ export function Footer() {
               height={80}
               className="block h-20 w-[198px]"
             />
-            <p className="m-0 text-[15px] leading-relaxed">
+            <p className="m-0 text-base leading-relaxed">
               Ihr Sportfachgeschäft für Laufen, Wandern, Ski & Alltag in
               Scheffau am Wilden Kaiser.
             </p>
-            <p className="m-0 text-[15px] leading-relaxed">
+            <p className="m-0 text-base leading-relaxed">
               Fragen zu Größe oder Verfügbarkeit? Rufen Sie uns an:{" "}
               <a
                 href={`tel:${brand.contact.phone.replace(/\s+/g, "")}`}
@@ -114,7 +114,7 @@ export function Footer() {
             </p>
           </div>
           <div
-            className="grid flex-1 gap-8 text-[15px]"
+            className="grid flex-1 gap-8 text-base"
             style={{
               gridTemplateColumns: `repeat(${visibleColumns.length}, minmax(0, 1fr))`,
             }}
@@ -143,7 +143,7 @@ export function Footer() {
             ))}
           </div>
         </div>
-        <div className="flex items-center justify-between border-t border-[#23414C] pt-6 text-[13px] text-[#7FA6B3]">
+        <div className="flex items-center justify-between border-t border-[#23414C] pt-6 text-[0.875rem] text-[#7FA6B3]">
           <span>
             © {brand.name} · {brand.owner} · {brand.address.city}
           </span>
@@ -156,7 +156,7 @@ export function Footer() {
       </div>
 
       {/* Mobil – unten Platz für die schwebende Leiste */}
-      <div className="flex flex-col gap-[18px] px-4 pb-[120px] pt-7 text-sm sm:px-8 lg:hidden">
+      <div className="flex flex-col gap-[18px] px-4 pb-[120px] pt-7 text-base sm:px-8 lg:hidden">
         <Image
           src="/brand/logo-weiss-gelb.svg"
           alt={brand.name}

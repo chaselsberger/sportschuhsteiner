@@ -112,7 +112,7 @@ export default function UeberUnsPage() {
               <h3 className="t-h4 text-nachtblau">{v.title}</h3>
               <Editable
                 k={`ueber-uns.wert-${i + 1}`}
-                className="m-0 text-[15px] leading-relaxed text-text-muted"
+                className="m-0 text-[0.9375rem] leading-relaxed text-text-muted"
               >
                 {v.text}
               </Editable>

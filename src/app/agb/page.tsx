@@ -16,7 +16,7 @@ export default function AgbPage() {
         title="Allgemeine Geschäftsbedingungen"
       />
       <div className="page-x py-10 lg:py-16">
-        <div className="mx-auto max-w-3xl rounded-3xl border border-karte-rand bg-white p-6 text-[15px] leading-relaxed lg:p-10">
+        <div className="mx-auto max-w-3xl rounded-3xl border border-karte-rand bg-white p-6 text-[0.9375rem] leading-relaxed lg:p-10">
           <DraftNotice>
             Gerüst-Text für den geplanten Online-Shop (Einzelstücke,
             Reservierung, Gutscheine). Vor Shop-Start unbedingt anwaltlich

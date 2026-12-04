@@ -14,7 +14,7 @@ export async function Header() {
   return (
     <>
       {/* Desktop: Info-Leiste mit Live-Status, Adresse, Telefon */}
-      <div className="page-x hidden h-10 items-center justify-between bg-nachtblau text-[13px] text-hellblau lg:flex">
+      <div className="page-x hidden h-10 items-center justify-between bg-nachtblau text-[0.875rem] text-hellblau lg:flex">
         <OpenStatusLive initial={status} variant="bar" />
         <div className="flex items-center gap-7">
           <span>
@@ -53,7 +53,7 @@ export async function Header() {
           </Link>
           <a
             href="#termin"
-            className="flex h-12 items-center gap-2.5 rounded-full bg-nachtblau px-6 text-[15px] font-extrabold text-white hover:bg-tiefblau"
+            className="flex h-12 items-center gap-2.5 rounded-full bg-nachtblau px-6 text-[0.9375rem] font-extrabold text-white hover:bg-tiefblau"
           >
             <Icon name="calendar" size={20} />
             Termin vereinbaren

@@ -73,7 +73,7 @@ export function NewProductForm() {
       className="flex flex-col gap-5 rounded-[22px] border border-karte-rand bg-white p-5"
     >
       <div className="flex flex-col gap-2.5">
-        <span className="text-[13px] font-extrabold text-nachtblau">
+        <span className="text-[0.875rem] font-extrabold text-nachtblau">
           Foto(s) <span className="font-normal text-text-muted">(max. {MAX_PRODUCT_PHOTOS})</span>
         </span>
         <button
@@ -118,7 +118,7 @@ export function NewProductForm() {
       <CategoryPicker selected={categories} onChange={setCategories} />
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={`${id}-gender`} className="text-[13px] font-extrabold text-nachtblau">
+        <label htmlFor={`${id}-gender`} className="text-[0.875rem] font-extrabold text-nachtblau">
           Für
         </label>
         <select
@@ -139,7 +139,7 @@ export function NewProductForm() {
 
       <div className="grid grid-cols-2 gap-3.5">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor={`${id}-size`} className="text-[13px] font-extrabold text-nachtblau">
+          <label htmlFor={`${id}-size`} className="text-[0.875rem] font-extrabold text-nachtblau">
             Größe (EU)
           </label>
           <select
@@ -201,7 +201,7 @@ export function NewProductForm() {
         placeholder="z. B. „fällt eher schmal aus …“ (optional)"
       />
 
-      {error && <p className="m-0 text-[13px] text-[#b3261e]">{error}</p>}
+      {error && <p className="m-0 text-[0.875rem] text-[#b3261e]">{error}</p>}
 
       <div className="flex flex-col gap-2.5 sm:flex-row">
         <button
@@ -244,7 +244,7 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-[13px] font-extrabold text-nachtblau">
+      <label htmlFor={id} className="text-[0.875rem] font-extrabold text-nachtblau">
         {label}
       </label>
       <input
@@ -273,7 +273,7 @@ function TextArea({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-[13px] font-extrabold text-nachtblau">
+      <label htmlFor={id} className="text-[0.875rem] font-extrabold text-nachtblau">
         {label}
       </label>
       <textarea

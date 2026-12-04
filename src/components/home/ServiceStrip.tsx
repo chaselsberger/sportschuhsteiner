@@ -8,7 +8,7 @@ const tel = `tel:${brand.contact.phone.replace(/\s+/g, "")}`;
 /** Mobil direkt unter dem Einstieg: Anrufen · Route · Shop */
 export function QuickActions() {
   const tile =
-    "flex h-[76px] flex-col items-center justify-center gap-1.5 rounded-2xl border border-karte-rand bg-white text-[13px] font-extrabold text-nachtblau";
+    "flex h-[76px] flex-col items-center justify-center gap-1.5 rounded-2xl border border-karte-rand bg-white text-[0.875rem] font-extrabold text-nachtblau";
   return (
     <section
       aria-label="Schnellzugriff"
@@ -68,7 +68,7 @@ export function ServiceStrip() {
                 <span className="text-linkblau">
                   <Icon name={s.icon} size={40} />
                 </span>
-                <span className="text-[17px] font-extrabold text-nachtblau">
+                <span className="text-[1.0625rem] font-extrabold text-nachtblau">
                   {s.label}
                 </span>
                 <Editable
@@ -96,10 +96,10 @@ export function ServiceStrip() {
                 <span className="flex text-linkblau">
                   <Icon name={s.icon} size={32} />
                 </span>
-                <b className="text-[15px] text-nachtblau">
+                <b className="text-[0.9375rem] text-nachtblau">
                   {"mobileLabel" in s ? s.mobileLabel : s.label}
                 </b>
-                <span className="text-[13px] text-text-muted">{s.short}</span>
+                <span className="text-[0.875rem] text-text-muted">{s.short}</span>
               </Link>
             </li>
           ))}

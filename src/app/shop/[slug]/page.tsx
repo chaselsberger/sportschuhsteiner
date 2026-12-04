@@ -124,7 +124,7 @@ export default async function ProductPage({
       />
       <nav
         aria-label="Brotkrumen"
-        className="page-x hidden pt-[22px] text-[13px] text-text-muted lg:block"
+        className="page-x hidden pt-[22px] text-[0.875rem] text-text-muted lg:block"
       >
         <Link href="/">Start</Link> / <Link href="/shop">Shop</Link> /{" "}
         {product.categoryLabel} /{" "}
@@ -147,7 +147,7 @@ export default async function ProductPage({
             }
             style={{ objectPosition: product.position ?? "50% 50%" }}
           />
-          <span className="absolute left-5 top-5 hidden rounded-full bg-logogelb px-3.5 py-2 text-[13px] font-extrabold tracking-[0.06em] text-nachtblau lg:block">
+          <span className="absolute left-5 top-5 hidden rounded-full bg-logogelb px-3.5 py-2 text-[0.875rem] font-extrabold tracking-[0.06em] text-nachtblau lg:block">
             EINZELSTÜCK · NUR 1 PAAR
           </span>
           <Link
@@ -163,27 +163,27 @@ export default async function ProductPage({
         <div className="flex flex-1 flex-col gap-[22px] px-4 sm:px-8 lg:px-0 lg:pt-2">
           <div className="flex flex-col gap-2.5">
             <div className="flex items-center justify-between gap-3">
-              <p className="m-0 text-xs font-extrabold uppercase tracking-[0.14em] text-linkblau lg:text-sm">
+              <p className="m-0 text-[0.8125rem] font-extrabold uppercase tracking-[0.14em] text-linkblau lg:text-sm">
                 {product.brand} · {product.categoryLabel}
               </p>
-              <span className="rounded-full bg-logogelb px-2.5 py-1 text-[11px] font-extrabold text-nachtblau lg:hidden">
+              <span className="rounded-full bg-logogelb px-2.5 py-1 text-[0.75rem] font-extrabold text-nachtblau lg:hidden">
                 NUR 1 PAAR
               </span>
             </div>
             <h1 className="t-h2 text-nachtblau">{product.model}</h1>
             <div className="flex flex-wrap items-baseline gap-3.5">
-              <span className="text-[26px] font-extrabold text-nachtblau lg:text-[34px]">
+              <span className="text-[1.625rem] font-extrabold text-nachtblau lg:text-[2.125rem]">
                 {euro(product.price)}
               </span>
-              <s className="text-[15px] text-grau lg:text-lg">
+              <s className="text-[0.9375rem] text-grau lg:text-lg">
                 <span className="sr-only">statt </span>
                 {euro(product.oldPrice)}
               </s>
-              <span className="rounded-lg bg-nachtblau px-2.5 py-1 text-[13px] font-extrabold text-logogelb">
+              <span className="rounded-lg bg-nachtblau px-2.5 py-1 text-[0.875rem] font-extrabold text-logogelb">
                 {discountLabel(product)}
               </span>
             </div>
-            <p className="m-0 text-[13px] text-grau">
+            <p className="m-0 text-[0.875rem] text-grau">
               inkl. 20 % MwSt., zzgl. Versand
               {brand.isStaging ? " · Beispielpreis" : ""}
             </p>
@@ -191,7 +191,7 @@ export default async function ProductPage({
 
           <div className="flex flex-col gap-3 rounded-[18px] border border-karte-rand bg-white p-5">
             <div className="flex items-center justify-between">
-              <span className="text-[15px] font-extrabold text-nachtblau">
+              <span className="text-[0.9375rem] font-extrabold text-nachtblau">
                 Verfügbare Größe
               </span>
               <Link
@@ -229,7 +229,7 @@ export default async function ProductPage({
                   <Icon name={perk.icon} size={28} />
                 </span>
                 <span className="flex flex-col gap-0.5">
-                  <span className="text-[15px] font-extrabold text-nachtblau">
+                  <span className="text-[0.9375rem] font-extrabold text-nachtblau">
                     {perk.title}
                   </span>
                   <span className="text-sm text-text-muted">{perk.text}</span>
@@ -248,7 +248,7 @@ export default async function ProductPage({
               open={i === 0}
               className="group border-b border-linie"
             >
-              <summary className="flex h-[60px] cursor-pointer list-none items-center justify-between text-[17px] font-extrabold text-nachtblau [&::-webkit-details-marker]:hidden">
+              <summary className="flex h-[60px] cursor-pointer list-none items-center justify-between text-[1.0625rem] font-extrabold text-nachtblau [&::-webkit-details-marker]:hidden">
                 {item.title}
                 <span className="group-open:hidden">
                   <Icon name="plus" size={22} />
@@ -257,7 +257,7 @@ export default async function ProductPage({
                   <Icon name="minus" size={22} />
                 </span>
               </summary>
-              <p className="m-0 pb-5 text-[15px] leading-[1.7] text-text-muted">
+              <p className="m-0 pb-5 text-[0.9375rem] leading-[1.7] text-text-muted">
                 {item.text}
               </p>
             </details>
@@ -268,7 +268,7 @@ export default async function ProductPage({
             <Icon name="footscan" size={40} />
           </span>
           <p className="t-h3 m-0 text-white">Sie wollen sichergehen?</p>
-          <p className="m-0 text-[15px] leading-relaxed text-hellblau">
+          <p className="m-0 text-[0.9375rem] leading-relaxed text-hellblau">
             Kommen Sie zur Fußanalyse – wir prüfen, ob dieses Paar zu Ihrem Fuß
             passt, bevor Sie kaufen.
           </p>

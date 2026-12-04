@@ -41,7 +41,7 @@ export function BrandPicker({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-[13px] font-extrabold text-nachtblau">
+      <label htmlFor={id} className="text-[0.875rem] font-extrabold text-nachtblau">
         Marke
       </label>
       <input
@@ -65,7 +65,7 @@ export function BrandPicker({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setValue(b)}
-                className={`h-8 rounded-full border px-3 text-[13px] font-bold ${
+                className={`h-8 rounded-full border px-3 text-[0.875rem] font-bold ${
                   active
                     ? "border-nachtblau bg-nachtblau text-white"
                     : "border-formrand bg-white text-nachtblau hover:border-nachtblau"
@@ -78,7 +78,7 @@ export function BrandPicker({
         </div>
       )}
       {isNew && (
-        <p className="m-0 text-[12px] text-text-muted">
+        <p className="m-0 text-[0.8125rem] text-text-muted">
           „{value.trim()}“ ist neu – wird beim Speichern als Marke angelegt.
         </p>
       )}

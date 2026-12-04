@@ -17,7 +17,7 @@ function ProductImage({ product, sizes }: { product: Product; sizes: string }) {
 }
 
 const badgeClass =
-  "absolute left-3.5 top-3.5 rounded-full bg-nachtblau px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.06em] text-logogelb";
+  "absolute left-3.5 top-3.5 rounded-full bg-nachtblau px-3 py-1.5 text-[0.8125rem] font-extrabold uppercase tracking-[0.06em] text-logogelb";
 
 /**
  * Produktkarte.
@@ -53,17 +53,17 @@ export function ProductCard({
             <Icon name="heart" size={20} />
           </span>
         ) : (
-          <span className="absolute bottom-3.5 left-3.5 flex h-10 min-w-10 items-center justify-center rounded-full bg-logogelb px-3 text-[15px] font-extrabold text-nachtblau">
+          <span className="absolute bottom-3.5 left-3.5 flex h-10 min-w-10 items-center justify-center rounded-full bg-logogelb px-3 text-[0.9375rem] font-extrabold text-nachtblau">
             <span className="sr-only">Größe </span>
             {product.size}
           </span>
         )}
       </div>
       <div className="flex flex-col gap-1.5 px-5 pb-[22px] pt-[18px]">
-        <span className="text-xs font-extrabold uppercase tracking-[0.12em] text-linkblau">
+        <span className="text-[0.8125rem] font-extrabold uppercase tracking-[0.12em] text-linkblau">
           {product.brand}
         </span>
-        <span className="text-[17px] font-bold">
+        <span className="text-[1.0625rem] font-bold">
           {variant === "home" ? product.model : product.title}
         </span>
         {variant === "home" && (
@@ -75,10 +75,10 @@ export function ProductCard({
         <span
           className={`flex items-baseline gap-2.5 ${variant === "home" ? "mt-1.5" : "mt-1"}`}
         >
-          <span className="text-[22px] font-extrabold text-nachtblau">
+          <span className="text-[1.375rem] font-extrabold text-nachtblau">
             {euro(product.price)}
           </span>
-          <s className="text-[15px] text-grau">
+          <s className="text-[0.9375rem] text-grau">
             <span className="sr-only">statt </span>
             {euro(product.oldPrice)}
           </s>
@@ -103,21 +103,21 @@ export function ProductCardMobile({
     >
       <div className="relative h-[180px] bg-bild-grund">
         <ProductImage product={product} sizes="220px" />
-        <span className="absolute left-2.5 top-2.5 rounded-full bg-nachtblau px-2.5 py-1 text-[11px] font-extrabold uppercase text-logogelb">
+        <span className="absolute left-2.5 top-2.5 rounded-full bg-nachtblau px-2.5 py-1 text-[0.75rem] font-extrabold uppercase text-logogelb">
           {badge}
         </span>
-        <span className="absolute bottom-2.5 left-2.5 flex h-8 items-center rounded-full bg-logogelb px-2.5 text-[13px] font-extrabold text-nachtblau">
+        <span className="absolute bottom-2.5 left-2.5 flex h-8 items-center rounded-full bg-logogelb px-2.5 text-[0.875rem] font-extrabold text-nachtblau">
           Gr. {product.size}
         </span>
       </div>
       <div className="flex flex-col gap-1 px-3.5 pb-4 pt-3">
-        <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-linkblau">
+        <span className="text-[0.75rem] font-extrabold uppercase tracking-[0.12em] text-linkblau">
           {product.brand}
         </span>
-        <span className="text-[15px] font-bold">{product.model}</span>
+        <span className="text-[0.9375rem] font-bold">{product.model}</span>
         <span className="flex items-baseline gap-2">
           <b className="text-lg text-nachtblau">{euro(product.price)}</b>
-          <s className="text-[13px] text-grau">
+          <s className="text-[0.875rem] text-grau">
             <span className="sr-only">statt </span>
             {euro(product.oldPrice)}
           </s>

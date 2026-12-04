@@ -181,7 +181,7 @@ export default function BeratungServicePage() {
                 {s.intro}
               </Editable>
               {s.appointment && (
-                <p className="m-0 flex max-w-[640px] items-start gap-3 rounded-2xl bg-stein-2 p-4 text-[15px] leading-relaxed text-nachtblau">
+                <p className="m-0 flex max-w-[640px] items-start gap-3 rounded-2xl bg-stein-2 p-4 text-[0.9375rem] leading-relaxed text-nachtblau">
                   <span className="mt-0.5 shrink-0 text-linkblau">
                     <Icon name="calendar" size={22} />
                   </span>
@@ -207,7 +207,7 @@ export default function BeratungServicePage() {
                         <Editable
                           as="span"
                           k={`beratung.${s.id}.punkt-${j + 1}`}
-                          className="text-[15px] leading-relaxed text-text-muted"
+                          className="text-[0.9375rem] leading-relaxed text-text-muted"
                         >
                           {pt.p}
                         </Editable>
@@ -261,7 +261,7 @@ export default function BeratungServicePage() {
               <b className="text-nachtblau">Physio- und Podotherapie in Going</b>
               <Editable
                 k="beratung.physio.kontakt-1"
-                className="m-0 text-[15px] leading-relaxed text-text-muted"
+                className="m-0 text-[0.9375rem] leading-relaxed text-text-muted"
               >
                 Kontakt aufnehmen mit Physiotherapeutin und Podotherapeutin
                 Helene.
@@ -280,7 +280,7 @@ export default function BeratungServicePage() {
               <b className="text-nachtblau">Physiotherapie in Wörgl</b>
               <Editable
                 k="beratung.physio.kontakt-2"
-                className="m-0 text-[15px] leading-relaxed text-text-muted"
+                className="m-0 text-[0.9375rem] leading-relaxed text-text-muted"
               >
                 Kontakt aufnehmen mit Physiotherapeutin Silvia.
               </Editable>
@@ -312,7 +312,7 @@ export default function BeratungServicePage() {
                   <Editable
                     as="span"
                     k={`beratung.physio.leistung-${i + 1}`}
-                    className="text-[15px] leading-relaxed text-text-muted"
+                    className="text-[0.9375rem] leading-relaxed text-text-muted"
                   >
                     {item}
                   </Editable>

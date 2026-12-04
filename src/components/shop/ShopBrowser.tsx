@@ -56,7 +56,7 @@ function Checkbox({
   label: string;
 }) {
   return (
-    <label className="flex min-h-[32px] cursor-pointer items-center gap-2.5 text-[15px] text-text">
+    <label className="flex min-h-[32px] cursor-pointer items-center gap-2.5 text-[0.9375rem] text-text">
       <input
         type="checkbox"
         checked={checked}
@@ -157,7 +157,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
   const filters = (
     <>
       <div className="flex flex-col gap-3">
-        <p className="m-0 text-[13px] font-extrabold uppercase tracking-[0.14em] text-text-muted">
+        <p className="m-0 text-[0.875rem] font-extrabold uppercase tracking-[0.14em] text-text-muted">
           Für
         </p>
         {genders.map((g) => (
@@ -170,7 +170,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
         ))}
       </div>
       <div className="flex flex-col gap-3">
-        <p className="m-0 text-[13px] font-extrabold uppercase tracking-[0.14em] text-text-muted">
+        <p className="m-0 text-[0.875rem] font-extrabold uppercase tracking-[0.14em] text-text-muted">
           Marke
         </p>
         {(allBrands ? brandList : brandList.slice(0, 5)).map((b) => (
@@ -194,7 +194,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
         )}
       </div>
       <div className="flex flex-col gap-3.5">
-        <p className="m-0 text-[13px] font-extrabold uppercase tracking-[0.14em] text-text-muted">
+        <p className="m-0 text-[0.875rem] font-extrabold uppercase tracking-[0.14em] text-text-muted">
           Preis
         </p>
         <div className="price-range relative h-6">
@@ -252,7 +252,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
         <p className="t-h3 m-0 text-white">
           Nichts dabei{size ? ` in ${size}` : ""}?
         </p>
-        <p className="m-0 text-[15px] leading-relaxed text-hellblau">
+        <p className="m-0 text-[0.9375rem] leading-relaxed text-hellblau">
           Rufen Sie uns an und sagen Sie, wonach Sie suchen. Wir machen Ihnen
           gerne einen passenden Vorschlag.
         </p>
@@ -275,10 +275,10 @@ export function ShopBrowser({ products }: { products: Product[] }) {
         className="page-x flex flex-col gap-4 border-b border-karte-rand bg-white py-5 lg:flex-row lg:items-center lg:gap-7 lg:py-7"
       >
         <div className="flex shrink-0 flex-col gap-0.5 lg:w-[170px]">
-          <p className="m-0 text-[17px] font-extrabold text-nachtblau">
+          <p className="m-0 text-[1.0625rem] font-extrabold text-nachtblau">
             Ihre Größe zuerst
           </p>
-          <p className="m-0 text-[13px] text-text-muted">
+          <p className="m-0 text-[0.875rem] text-text-muted">
             EU · wir merken sie uns
           </p>
         </div>
@@ -315,7 +315,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
           className="hidden w-[272px] shrink-0 flex-col gap-[30px] lg:flex"
         >
           <div className="flex flex-col gap-1">
-            <p className="m-0 mb-1.5 text-[13px] font-extrabold uppercase tracking-[0.14em] text-text-muted">
+            <p className="m-0 mb-1.5 text-[0.875rem] font-extrabold uppercase tracking-[0.14em] text-text-muted">
               Kategorie
             </p>
             {shopCategories.map((c) => {
@@ -326,7 +326,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setCategories(toggle(categories, c.key))}
-                  className={`flex items-center gap-3 rounded-xl py-2.5 pl-0 pr-3 text-left text-[15px] font-bold ${
+                  className={`flex items-center gap-3 rounded-xl py-2.5 pl-0 pr-3 text-left text-[0.9375rem] font-bold ${
                     active
                       ? "bg-nachtblau text-white"
                       : "text-nachtblau hover:bg-stein-2"
@@ -336,7 +336,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
                     <Icon name={c.icon} size={24} />
                   </span>
                   <span className="flex-1">{c.label}</span>
-                  <span className="text-[13px] opacity-70">
+                  <span className="text-[0.875rem] opacity-70">
                     {categoryCount(c.key)}
                   </span>
                 </button>
@@ -357,7 +357,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
             </p>
             <a
               href={`tel:${brand.contact.phone.replace(/\s+/g, "")}`}
-              className="text-[15px] font-extrabold"
+              className="text-[0.9375rem] font-extrabold"
             >
               {brand.contact.phoneDisplay}
             </a>
@@ -397,7 +397,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="text-[15px] text-text-muted" aria-live="polite">
+              <span className="text-[0.9375rem] text-text-muted" aria-live="polite">
                 <b className="text-nachtblau">
                   {filtered.length} {filtered.length === 1 ? "Paar" : "Paare"}
                 </b>
@@ -409,7 +409,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
                   type="button"
                   onClick={chip.clear}
                   aria-label={`Filter ${chip.label} entfernen`}
-                  className="flex h-[34px] items-center gap-1.5 rounded-full border border-linie bg-white px-3 text-[13px] font-bold text-nachtblau"
+                  className="flex h-[34px] items-center gap-1.5 rounded-full border border-linie bg-white px-3 text-[0.875rem] font-bold text-nachtblau"
                 >
                   {chip.label} <span aria-hidden="true">✕</span>
                 </button>
@@ -433,7 +433,7 @@ export function ShopBrowser({ products }: { products: Product[] }) {
           </div>
 
           {brand.isStaging && (
-            <p className="-mt-3 mb-0 text-[13px] text-grau">
+            <p className="-mt-3 mb-0 text-[0.875rem] text-grau">
               Vorschau: Produkte, Preise und Größen sind Beispieldaten.
             </p>
           )}

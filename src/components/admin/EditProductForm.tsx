@@ -154,7 +154,7 @@ export function EditProductForm({
       className="flex flex-col gap-5 rounded-[22px] border border-karte-rand bg-white p-5"
     >
       <div className="flex flex-col gap-2.5">
-        <span className="text-[13px] font-extrabold text-nachtblau">
+        <span className="text-[0.875rem] font-extrabold text-nachtblau">
           Fotos <span className="font-normal text-text-muted">(max. {MAX_PRODUCT_PHOTOS})</span>
         </span>
         <div className="flex flex-wrap gap-2">
@@ -180,7 +180,7 @@ export function EditProductForm({
                   type="button"
                   onClick={() => removePhoto(p.id)}
                   disabled={busyPhotoId === p.id}
-                  className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/60 text-xs font-bold text-white disabled:opacity-60"
+                  className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/60 text-[0.8125rem] font-bold text-white disabled:opacity-60"
                   aria-label="Foto löschen"
                 >
                   ✕
@@ -219,7 +219,7 @@ export function EditProductForm({
       <CategoryPicker selected={categories} onChange={setCategories} />
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={`${fieldId}-gender`} className="text-[13px] font-extrabold text-nachtblau">
+        <label htmlFor={`${fieldId}-gender`} className="text-[0.875rem] font-extrabold text-nachtblau">
           Für
         </label>
         <select
@@ -240,7 +240,7 @@ export function EditProductForm({
 
       <div className="grid grid-cols-2 gap-3.5">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor={`${fieldId}-size`} className="text-[13px] font-extrabold text-nachtblau">
+          <label htmlFor={`${fieldId}-size`} className="text-[0.875rem] font-extrabold text-nachtblau">
             Größe (EU)
           </label>
           <select
@@ -299,7 +299,7 @@ export function EditProductForm({
       />
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={`${fieldId}-status`} className="text-[13px] font-extrabold text-nachtblau">
+        <label htmlFor={`${fieldId}-status`} className="text-[0.875rem] font-extrabold text-nachtblau">
           Status
         </label>
         <select
@@ -316,7 +316,7 @@ export function EditProductForm({
         </select>
       </div>
 
-      <label className="flex items-center gap-2 text-[15px] text-nachtblau">
+      <label className="flex items-center gap-2 text-[0.9375rem] text-nachtblau">
         <input type="checkbox" name="isRestposten" defaultChecked={initial.isRestposten} />
         Restposten
       </label>
@@ -345,7 +345,7 @@ export function EditProductForm({
         placeholder="z. B. „fällt eher schmal aus …“"
       />
 
-      {error && <p className="m-0 text-[13px] text-[#b3261e]">{error}</p>}
+      {error && <p className="m-0 text-[0.875rem] text-[#b3261e]">{error}</p>}
 
       <button
         type="submit"
@@ -379,7 +379,7 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-[13px] font-extrabold text-nachtblau">
+      <label htmlFor={id} className="text-[0.875rem] font-extrabold text-nachtblau">
         {label}
       </label>
       <input
@@ -411,7 +411,7 @@ function TextArea({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-[13px] font-extrabold text-nachtblau">
+      <label htmlFor={id} className="text-[0.875rem] font-extrabold text-nachtblau">
         {label}
       </label>
       <textarea

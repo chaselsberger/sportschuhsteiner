@@ -113,16 +113,16 @@ export function VerkaeufeList({
 
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
         <div className="rounded-2xl border border-karte-rand bg-white p-3.5">
-          <p className="m-0 text-[13px] text-text-muted">Tagesumsatz</p>
-          <p className="m-0 text-[20px] font-extrabold text-nachtblau">{stats.todayRevenueLabel}</p>
+          <p className="m-0 text-[0.875rem] text-text-muted">Tagesumsatz</p>
+          <p className="m-0 text-[1.25rem] font-extrabold text-nachtblau">{stats.todayRevenueLabel}</p>
         </div>
         <div className="rounded-2xl border border-karte-rand bg-white p-3.5">
-          <p className="m-0 text-[13px] text-text-muted">Offene Versendungen</p>
-          <p className="m-0 text-[20px] font-extrabold text-nachtblau">{stats.openShipments}</p>
+          <p className="m-0 text-[0.875rem] text-text-muted">Offene Versendungen</p>
+          <p className="m-0 text-[1.25rem] font-extrabold text-nachtblau">{stats.openShipments}</p>
         </div>
         <div className="rounded-2xl border border-karte-rand bg-white p-3.5">
-          <p className="m-0 text-[13px] text-text-muted">Offene Gutscheine</p>
-          <p className="m-0 text-[20px] font-extrabold text-nachtblau">{stats.openVouchers}</p>
+          <p className="m-0 text-[0.875rem] text-text-muted">Offene Gutscheine</p>
+          <p className="m-0 text-[1.25rem] font-extrabold text-nachtblau">{stats.openVouchers}</p>
         </div>
       </div>
 
@@ -167,7 +167,7 @@ export function VerkaeufeList({
 
         <div className="flex flex-wrap items-end gap-2.5 rounded-2xl border border-karte-rand bg-white p-3.5">
           <div className="flex flex-col gap-1">
-            <label className="text-[12px] font-bold text-text-muted">Von</label>
+            <label className="text-[0.8125rem] font-bold text-text-muted">Von</label>
             <input
               type="date"
               value={exportFrom}
@@ -176,7 +176,7 @@ export function VerkaeufeList({
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-[12px] font-bold text-text-muted">Bis</label>
+            <label className="text-[0.8125rem] font-bold text-text-muted">Bis</label>
             <input
               type="date"
               value={exportTo}

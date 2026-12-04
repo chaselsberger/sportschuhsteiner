@@ -224,9 +224,9 @@ export function OrderRow({
     <details className="group rounded-2xl border border-karte-rand bg-white p-3.5">
       <summary className="flex cursor-pointer list-none flex-col gap-2 [&::-webkit-details-marker]:hidden sm:flex-row sm:items-center sm:gap-3.5">
         <div className="flex min-w-0 flex-1 flex-col">
-          <span className="flex items-center gap-2 truncate text-[15px] font-bold text-nachtblau">
+          <span className="flex items-center gap-2 truncate text-[0.9375rem] font-bold text-nachtblau">
             {isGutschein && (
-              <span className="rounded-full bg-[#eef2ff] px-2 py-0.5 text-[11px] font-extrabold text-[#3730a3]">
+              <span className="rounded-full bg-[#eef2ff] px-2 py-0.5 text-[0.75rem] font-extrabold text-[#3730a3]">
                 Gutschein
               </span>
             )}
@@ -237,17 +237,17 @@ export function OrderRow({
             {customerEmail ? ` · ${customerEmail}` : ""}
             {note ? " · 📝" : ""}
           </span>
-          {error && <span className="text-[13px] text-[#b3261e]">{error}</span>}
+          {error && <span className="text-[0.875rem] text-[#b3261e]">{error}</span>}
         </div>
-        <span className="text-[15px] font-extrabold text-nachtblau">{amountLabel}</span>
+        <span className="text-[0.9375rem] font-extrabold text-nachtblau">{amountLabel}</span>
         <span
-          className={`w-fit rounded-full px-2.5 py-1 text-[13px] font-extrabold ${statusClasses[status] ?? ""}`}
+          className={`w-fit rounded-full px-2.5 py-1 text-[0.875rem] font-extrabold ${statusClasses[status] ?? ""}`}
         >
           {statusLabels[status] ?? status}
         </span>
         {isGutschein && (
           <span
-            className={`w-fit rounded-full px-2.5 py-1 text-[13px] font-extrabold ${
+            className={`w-fit rounded-full px-2.5 py-1 text-[0.875rem] font-extrabold ${
               voucherRedeemed ? "bg-[#f3f0e8] text-text-muted" : "bg-[#e7f5ec] text-[#1f7a4a]"
             }`}
           >
@@ -256,7 +256,7 @@ export function OrderRow({
         )}
         {hasShippingAddress && status === "bezahlt" && (
           <span
-            className={`w-fit rounded-full px-2.5 py-1 text-[13px] font-extrabold ${
+            className={`w-fit rounded-full px-2.5 py-1 text-[0.875rem] font-extrabold ${
               shipped ? "bg-[#f3f0e8] text-text-muted" : "bg-[#fff6e0] text-nachtblau"
             }`}
           >
@@ -269,7 +269,7 @@ export function OrderRow({
         <div className="flex flex-1 flex-col gap-3 text-sm">
           {isGutschein && (
             <div>
-              <p className="m-0 text-[13px] font-extrabold text-nachtblau">Gutschein-Details</p>
+              <p className="m-0 text-[0.875rem] font-extrabold text-nachtblau">Gutschein-Details</p>
               {voucherCode && (
                 <p className="m-0 font-mono text-text-muted">{voucherCode}</p>
               )}
@@ -293,7 +293,7 @@ export function OrderRow({
             </div>
           )}
           <div>
-            <p className="m-0 text-[13px] font-extrabold text-nachtblau">Rechnungsadresse</p>
+            <p className="m-0 text-[0.875rem] font-extrabold text-nachtblau">Rechnungsadresse</p>
             {billingLines.length > 0 ? (
               billingLines.map((l, i) => (
                 <p key={i} className="m-0 text-text-muted">
@@ -306,7 +306,7 @@ export function OrderRow({
           </div>
           {shippingLines.length > 0 && (
             <div>
-              <p className="m-0 text-[13px] font-extrabold text-nachtblau">Lieferadresse</p>
+              <p className="m-0 text-[0.875rem] font-extrabold text-nachtblau">Lieferadresse</p>
               {shippingLines.map((l, i) => (
                 <p key={i} className="m-0 text-text-muted">
                   {l}
@@ -316,7 +316,7 @@ export function OrderRow({
           )}
           {hasShippingAddress && (
             <div className="flex flex-col gap-1.5">
-              <p className="m-0 text-[13px] font-extrabold text-nachtblau">Versand</p>
+              <p className="m-0 text-[0.875rem] font-extrabold text-nachtblau">Versand</p>
               <label className="flex items-center gap-2 text-text-muted">
                 <input
                   type="checkbox"
@@ -326,7 +326,7 @@ export function OrderRow({
                   className="h-4 w-4"
                 />
                 Versendet
-                {shippedDate && <span className="text-[12px]">(am {shippedDate})</span>}
+                {shippedDate && <span className="text-[0.8125rem]">(am {shippedDate})</span>}
               </label>
               <input
                 type="text"
@@ -346,22 +346,22 @@ export function OrderRow({
             </p>
           )}
           <div>
-            <p className="m-0 text-[13px] font-extrabold text-nachtblau">Referenz</p>
+            <p className="m-0 text-[0.875rem] font-extrabold text-nachtblau">Referenz</p>
             <p className="m-0 text-text-muted">
               <span className="font-bold text-nachtblau">Bestellnummer: </span>
               {orderNumber}
             </p>
             {stripeSessionId && (
-              <p className="m-0 break-all font-mono text-[12px] text-text-muted">{stripeSessionId}</p>
+              <p className="m-0 break-all font-mono text-[0.8125rem] text-text-muted">{stripeSessionId}</p>
             )}
             {stripePaymentIntentId && (
-              <p className="m-0 break-all font-mono text-[12px] text-text-muted">
+              <p className="m-0 break-all font-mono text-[0.8125rem] text-text-muted">
                 {stripePaymentIntentId}
               </p>
             )}
           </div>
           <div className="flex flex-col gap-1.5">
-            <p className="m-0 text-[13px] font-extrabold text-nachtblau">Notiz</p>
+            <p className="m-0 text-[0.875rem] font-extrabold text-nachtblau">Notiz</p>
             <textarea
               value={noteInput}
               onChange={(e) => setNoteInput(e.target.value)}

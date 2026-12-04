@@ -33,7 +33,7 @@ export function SizeDetailsField({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-[13px] font-extrabold text-nachtblau">
+      <label htmlFor={id} className="text-[0.875rem] font-extrabold text-nachtblau">
         Größendetails
       </label>
       <input

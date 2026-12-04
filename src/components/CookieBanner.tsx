@@ -144,7 +144,7 @@ export function CookieBanner() {
             </button>
           )}
         </div>
-        <div className="mt-3 flex justify-between text-xs text-text-muted">
+        <div className="mt-3 flex justify-between text-[0.8125rem] text-text-muted">
           <a href="/datenschutz" className="underline">
             Datenschutzerklärung
           </a>

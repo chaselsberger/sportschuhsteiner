@@ -23,7 +23,7 @@ function VoucherVisual() {
     <div className="relative aspect-[1.6] w-full max-w-[520px] overflow-hidden rounded-3xl bg-nachtblau p-7 text-white shadow-[0_24px_60px_rgba(19,48,59,0.25)] lg:p-9">
       <div className="flex items-start justify-between">
         <MountainMark width={110} className="h-auto w-[84px] lg:w-[110px]" />
-        <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-eisblau">
+        <span className="text-[0.8125rem] font-extrabold uppercase tracking-[0.16em] text-eisblau">
           Gutschein
         </span>
       </div>
@@ -31,7 +31,7 @@ function VoucherVisual() {
       <p className="m-0 mt-2 text-sm text-hellblau">
         Für: Anna · „Für deine nächste Tour!“
       </p>
-      <p className="m-0 mt-1 text-[11px] font-bold tracking-[0.1em] text-eisblau">
+      <p className="m-0 mt-1 text-[0.75rem] font-bold tracking-[0.1em] text-eisblau">
         CODE SSS-4F7K-2Q
       </p>
       <svg
@@ -78,7 +78,7 @@ export default function GutscheinePage() {
         <div className="flex flex-1 flex-col gap-6">
           <div className="flex flex-col gap-4 rounded-3xl border border-karte-rand bg-white p-7">
             <h2 className="t-h3 text-nachtblau">Wertgutschein</h2>
-            <p className="m-0 text-[15px] text-text-muted">
+            <p className="m-0 text-[0.9375rem] text-text-muted">
               Frei einlösbar im Geschäft – jetzt bequem online kaufen.
             </p>
             <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
@@ -111,7 +111,7 @@ export default function GutscheinePage() {
           </div>
           <div className="flex flex-col gap-4 rounded-3xl border border-karte-rand bg-white p-7">
             <h2 className="t-h3 text-nachtblau">Leistungsgutschein</h2>
-            <p className="m-0 text-[15px] text-text-muted">
+            <p className="m-0 text-[0.9375rem] text-text-muted">
               Für eine konkrete Leistung aus unserer Werkstatt.
             </p>
             <ul className="m-0 flex list-none flex-col gap-2.5 p-0">

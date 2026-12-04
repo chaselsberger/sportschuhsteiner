@@ -36,7 +36,7 @@ export function HomeHero() {
         </Editable>
         <Editable
           k="start.hero.text"
-          className="m-0 hidden max-w-[500px] text-[19px] leading-relaxed text-[#D6E6EC] lg:block"
+          className="m-0 hidden max-w-[500px] text-[1.1875rem] leading-relaxed text-[#D6E6EC] lg:block"
         >
           Fußanalyse auf der Druckmessplatte, Einlagen nach Maß und Beratung,
           die sich Zeit nimmt. Qualitätsprodukte für jeden Fuß.
@@ -76,10 +76,10 @@ export function HomeHero() {
             <Icon name="snowshoe" size={36} />
           </span>
           <span className="flex flex-col gap-0.5">
-            <span className="text-[15px] font-extrabold">
+            <span className="text-[0.9375rem] font-extrabold">
               Schneeschuh-Verleih
             </span>
-            <span className="text-[13px] text-text-muted">
+            <span className="text-[0.875rem] text-text-muted">
               10 % Rabatt auf den Verleih mit GuestCard
             </span>
           </span>

@@ -55,7 +55,7 @@ export function ProductRow({
         )}
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-[15px] font-bold text-nachtblau">{title}</span>
+        <span className="truncate text-[0.9375rem] font-bold text-nachtblau">{title}</span>
         <span className="text-sm text-text-muted">
           Gr. {size} · {priceLabel}
         </span>

@@ -184,7 +184,7 @@ export default async function KategoriePage({
             )}
             {isAccessory && (
               <div className="mt-2 flex flex-col gap-3 rounded-2xl bg-stein-2 p-5 lg:p-6">
-                <span className="w-fit rounded-full bg-logogelb px-3 py-1 text-[13px] font-extrabold text-nachtblau">
+                <span className="w-fit rounded-full bg-logogelb px-3 py-1 text-[0.875rem] font-extrabold text-nachtblau">
                   Neu bei uns
                 </span>
                 <h3 className="m-0">
@@ -233,7 +233,7 @@ export default async function KategoriePage({
                 : "Welcher Schuh passt, zeigt sich am Fuß – nicht im Katalog. Wir messen, beraten und passen an, damit Sie mit einem Paar nach Hause gehen, das wirklich sitzt."}
             </Editable>
             {needsAppointment && (
-              <p className="m-0 flex items-start gap-3 rounded-2xl bg-stein-2 p-4 text-[15px] leading-relaxed text-nachtblau">
+              <p className="m-0 flex items-start gap-3 rounded-2xl bg-stein-2 p-4 text-[0.9375rem] leading-relaxed text-nachtblau">
                 <span className="mt-0.5 shrink-0 text-linkblau">
                   <Icon name="calendar" size={22} />
                 </span>
@@ -290,7 +290,7 @@ export default async function KategoriePage({
             ))}
           </div>
           {brand.isStaging && (
-            <p className="m-0 text-[13px] text-grau">
+            <p className="m-0 text-[0.875rem] text-grau">
               Vorschau: Produkte und Preise sind Beispieldaten.
             </p>
           )}

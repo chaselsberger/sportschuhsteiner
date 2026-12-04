@@ -15,7 +15,7 @@ export default function BarrierefreiheitPage() {
         title="Barrierefreiheit"
       />
       <div className="page-x py-10 lg:py-16">
-        <div className="mx-auto max-w-3xl rounded-3xl border border-karte-rand bg-white p-6 text-[15px] leading-relaxed lg:p-10">
+        <div className="mx-auto max-w-3xl rounded-3xl border border-karte-rand bg-white p-6 text-[0.9375rem] leading-relaxed lg:p-10">
           <div className="mt-8 space-y-6 text-text">
             <p>
               Wir setzen bewusst auf sauberes, semantisches HTML statt auf ein

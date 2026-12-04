@@ -51,17 +51,17 @@ function ReviewCard({ review }: { review: GoogleReview }) {
       <div className="flex items-center gap-3">
         <Avatar review={review} />
         <div className="flex flex-col gap-1">
-          <span className="text-[15px] font-extrabold">
+          <span className="text-[0.9375rem] font-extrabold">
             {review.authorName}
           </span>
-          <span className="text-[13px] text-grau">
+          <span className="text-[0.875rem] text-grau">
             {review.relativeTime} · Google
           </span>
         </div>
       </div>
       <Stars rating={review.rating} size={20} />
       <span className="sr-only">{review.rating} von 5 Sternen</span>
-      <p className="m-0 line-clamp-6 text-[15px] leading-relaxed text-text-muted">
+      <p className="m-0 line-clamp-6 text-[0.9375rem] leading-relaxed text-text-muted">
         {review.text}
       </p>
     </li>
@@ -114,7 +114,7 @@ export async function GoogleReviews() {
         </span>
         <div className="flex flex-col gap-1">
           <Stars rating={details.rating} size={starSize} />
-          <span className="text-[13px] text-text-muted lg:text-sm">
+          <span className="text-[0.875rem] text-text-muted lg:text-sm">
             aus {details.userRatingCount.toLocaleString("de-AT")} Bewertungen
           </span>
         </div>
@@ -139,7 +139,7 @@ export async function GoogleReviews() {
           <h2 className="t-h2 text-nachtblau">
             Was unsere Kunden sagen
           </h2>
-          {summary("text-[56px]", 20)}
+          {summary("text-[3.5rem]", 20)}
           <a
             href={mapsLink}
             target="_blank"
@@ -170,7 +170,7 @@ export async function GoogleReviews() {
       {/* Mobil */}
       <section className="flex flex-col gap-3 px-4 py-7 sm:px-8 lg:hidden">
         <h2 className="t-h2 text-nachtblau">Google-Bewertungen</h2>
-        {summary("text-[40px]", 16)}
+        {summary("text-[2.5rem]", 16)}
         {reviews.length > 0 ? (
           <ul className="scroll-row m-0 flex list-none gap-3 overflow-x-auto p-0">
             {reviews.map((r, i) => (
@@ -183,7 +183,7 @@ export async function GoogleReviews() {
                 <p className="m-0 line-clamp-5 text-sm leading-relaxed text-text-muted">
                   {r.text}
                 </p>
-                <span className="text-xs text-grau">{r.relativeTime}</span>
+                <span className="text-[0.8125rem] text-grau">{r.relativeTime}</span>
               </li>
             ))}
           </ul>

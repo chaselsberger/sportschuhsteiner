@@ -235,7 +235,7 @@ export function Editor({ justLoggedIn = false }: { justLoggedIn?: boolean }) {
       )}
 
       {/* Schwebende Leiste */}
-      <div className="fixed bottom-[88px] right-3 z-[95] flex items-center gap-2 rounded-full bg-nachtblau py-1.5 pl-4 pr-1.5 text-[13px] font-extrabold text-white shadow-xl lg:bottom-5 lg:right-5">
+      <div className="fixed bottom-[88px] right-3 z-[95] flex items-center gap-2 rounded-full bg-nachtblau py-1.5 pl-4 pr-1.5 text-[0.875rem] font-extrabold text-white shadow-xl lg:bottom-5 lg:right-5">
         <Link href="/admin" className="text-white/85 hover:text-white">
           Verwaltung
         </Link>
@@ -266,7 +266,7 @@ export function Editor({ justLoggedIn = false }: { justLoggedIn?: boolean }) {
             top: Math.min(menu.y, window.innerHeight - 140),
             left: Math.min(menu.x, window.innerWidth - 250),
           }}
-          className="fixed z-[100] flex w-[240px] flex-col overflow-hidden rounded-2xl border border-karte-rand bg-white py-1.5 text-[15px] font-bold text-nachtblau shadow-2xl"
+          className="fixed z-[100] flex w-[240px] flex-col overflow-hidden rounded-2xl border border-karte-rand bg-white py-1.5 text-[0.9375rem] font-bold text-nachtblau shadow-2xl"
           onClick={(e) => e.stopPropagation()}
         >
           <button
@@ -452,7 +452,7 @@ function EditDialog({
           <>
             <div className="grid grid-cols-2 gap-3">
               <figure className="m-0 flex flex-col gap-1.5">
-                <figcaption className="text-xs font-extrabold uppercase tracking-wide text-text-muted">
+                <figcaption className="text-[0.8125rem] font-extrabold uppercase tracking-wide text-text-muted">
                   Aktuell
                 </figcaption>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -463,7 +463,7 @@ function EditDialog({
                 />
               </figure>
               <figure className="m-0 flex flex-col gap-1.5">
-                <figcaption className="text-xs font-extrabold uppercase tracking-wide text-text-muted">
+                <figcaption className="text-[0.8125rem] font-extrabold uppercase tracking-wide text-text-muted">
                   Neu
                 </figcaption>
                 {preview ? (
@@ -486,7 +486,7 @@ function EditDialog({
               />
             </label>
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="edit-credit" className="text-[13px] font-extrabold text-nachtblau">
+              <label htmlFor="edit-credit" className="text-[0.875rem] font-extrabold text-nachtblau">
                 Copyright / Fotograf:in (Pflichtfeld)
               </label>
               <input
@@ -503,12 +503,12 @@ function EditDialog({
                   <option key={c} value={c} />
                 ))}
               </datalist>
-              <p className="m-0 text-xs text-text-muted">
+              <p className="m-0 text-[0.8125rem] text-text-muted">
                 Wird automatisch im Impressum unter „Bildnachweise“ aufgeführt.
               </p>
             </div>
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="edit-alt" className="text-[13px] font-extrabold text-nachtblau">
+              <label htmlFor="edit-alt" className="text-[0.875rem] font-extrabold text-nachtblau">
                 Bildbeschreibung (optional)
               </label>
               <input
@@ -519,7 +519,7 @@ function EditDialog({
                 className={field}
                 placeholder="z. B. Georg bei der Fußanalyse"
               />
-              <p className="m-0 text-xs text-text-muted">
+              <p className="m-0 text-[0.8125rem] text-text-muted">
                 Hilft sehbehinderten Besucher:innen und Google. Bitte kurz sagen, was auf dem Foto zu sehen ist.
               </p>
             </div>

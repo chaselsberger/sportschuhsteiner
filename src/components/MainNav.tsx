@@ -39,7 +39,7 @@ export function MainNav() {
           >
             {link.label}
             {link.badge && !active && (
-              <span className="rounded-full bg-logogelb px-2 py-0.5 text-[11px] font-extrabold uppercase text-nachtblau">
+              <span className="rounded-full bg-logogelb px-2 py-0.5 text-[0.75rem] font-extrabold uppercase text-nachtblau">
                 {link.badge}
               </span>
             )}

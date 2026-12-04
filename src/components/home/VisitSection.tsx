@@ -49,10 +49,10 @@ export function VisitSection() {
             priority
           />
           <div className="absolute left-7 top-7 flex flex-col gap-1 rounded-2xl bg-white px-[22px] py-[18px]">
-            <span className="text-[17px] font-extrabold text-nachtblau">
+            <span className="text-[1.0625rem] font-extrabold text-nachtblau">
               {brand.name}
             </span>
-            <span className="text-[15px] text-text-muted">
+            <span className="text-[0.9375rem] text-text-muted">
               {brand.address.street} · {brand.address.zip} {brand.address.city}
             </span>
           </div>
@@ -71,7 +71,7 @@ export function VisitSection() {
           <p className="t-eyebrow m-0 text-linkblau">Besuchen Sie uns</p>
           <h2 className="t-h2 text-nachtblau">Mitten am Wilden Kaiser.</h2>
           <OpeningHoursTable initialToday={today} tone="light" />
-          <p className="m-0 flex items-center gap-2 text-[13px] text-grau">
+          <p className="m-0 flex items-center gap-2 text-[0.875rem] text-grau">
             <Icon name="clock" size={16} />
             Termine gerne auch außerhalb der Öffnungszeiten – nach telefonischer Vereinbarung.
           </p>
@@ -97,7 +97,7 @@ export function VisitSection() {
       <section className="flex flex-col gap-3.5 bg-nachtblau px-4 py-7 text-white sm:px-8 lg:hidden">
         <h2 className="t-h2 text-white">Öffnungszeiten</h2>
         <OpeningHoursTable initialToday={today} tone="dark" />
-        <p className="m-0 text-xs text-eisblau">
+        <p className="m-0 text-[0.8125rem] text-eisblau">
           Termine auch nach telefonischer Vereinbarung
         </p>
         <a
@@ -107,7 +107,7 @@ export function VisitSection() {
           <Icon name="phone" size={20} />
           {brand.contact.phoneDisplay}
         </a>
-        <address className="text-[15px] not-italic leading-relaxed">
+        <address className="text-[0.9375rem] not-italic leading-relaxed">
           {brand.address.street}
           <br />
           {brand.address.zip} {brand.address.city}

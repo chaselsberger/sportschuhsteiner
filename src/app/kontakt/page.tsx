@@ -50,7 +50,7 @@ export default function KontaktPage() {
           <p className="t-eyebrow m-0 text-linkblau">Besuchen Sie uns</p>
           <h2 className="t-h2 text-nachtblau">Mitten am Wilden Kaiser.</h2>
           <address className="flex flex-col gap-1 not-italic">
-            <span className="text-[17px] font-extrabold text-nachtblau">
+            <span className="text-[1.0625rem] font-extrabold text-nachtblau">
               {brand.legalName}
             </span>
             <span className="text-base text-text-muted">
@@ -58,7 +58,7 @@ export default function KontaktPage() {
             </span>
           </address>
           <OpeningHoursTable initialToday={today} tone="light" />
-          <p className="m-0 flex items-center gap-2 text-[13px] text-grau">
+          <p className="m-0 flex items-center gap-2 text-[0.875rem] text-grau">
             <Icon name="clock" size={16} />
             Termine gerne auch außerhalb der Öffnungszeiten – nach telefonischer Vereinbarung.
           </p>

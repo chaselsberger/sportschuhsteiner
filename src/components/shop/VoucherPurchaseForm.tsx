@@ -151,12 +151,12 @@ export function VoucherPurchaseForm() {
       </div>
 
       {abgebrochen && (
-        <p className="m-0 rounded-xl bg-[#fff6e0] p-3 text-[13px] text-nachtblau">
+        <p className="m-0 rounded-xl bg-[#fff6e0] p-3 text-[0.875rem] text-nachtblau">
           Der Checkout wurde abgebrochen. Sie können es gerne erneut versuchen.
         </p>
       )}
       {error && (
-        <p className="m-0 rounded-xl bg-[#fde8e6] p-3 text-[13px] text-[#b3261e]">{error}</p>
+        <p className="m-0 rounded-xl bg-[#fde8e6] p-3 text-[0.875rem] text-[#b3261e]">{error}</p>
       )}
 
       <button
@@ -169,7 +169,7 @@ export function VoucherPurchaseForm() {
           ? "Weiterleitung zu Stripe …"
           : `Gutschein kaufen${validAmount ? ` · € ${effectiveAmount}` : ""}`}
       </button>
-      <p className="m-0 text-center text-[13px] text-text-muted">
+      <p className="m-0 text-center text-[0.875rem] text-text-muted">
         Sichere Zahlung über Stripe. Sie erhalten den Gutschein sofort als PDF
         per E-Mail sowie eine Zahlungsbestätigung.
       </p>

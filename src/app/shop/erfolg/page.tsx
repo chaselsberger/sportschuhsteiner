@@ -59,7 +59,7 @@ export default async function CheckoutErfolgPage({
               <Icon name="check" size={24} />
             </span>
             <div className="flex flex-col">
-              <span className="text-[15px] font-extrabold text-nachtblau">
+              <span className="text-[0.9375rem] font-extrabold text-nachtblau">
                 Zahlung erfolgreich
               </span>
               {session.customer_details?.email && (
@@ -72,9 +72,9 @@ export default async function CheckoutErfolgPage({
 
           {item && (
             <div className="flex items-center justify-between gap-3 border-t border-[#EFEAE0] pt-4">
-              <span className="text-[15px] text-text">{item.description}</span>
+              <span className="text-[0.9375rem] text-text">{item.description}</span>
               {amount !== null && (
-                <span className="text-[15px] font-extrabold text-nachtblau">
+                <span className="text-[0.9375rem] font-extrabold text-nachtblau">
                   {euro(amount)}
                 </span>
               )}
@@ -87,7 +87,7 @@ export default async function CheckoutErfolgPage({
           </p>
 
           {brand.isStaging && (
-            <p className="m-0 rounded-xl bg-[#fff6e0] p-3 text-[13px] text-nachtblau">
+            <p className="m-0 rounded-xl bg-[#fff6e0] p-3 text-[0.875rem] text-nachtblau">
               Testmodus (Vorschau): Es wurde kein echtes Geld abgebucht.
             </p>
           )}

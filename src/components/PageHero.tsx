@@ -29,7 +29,7 @@ export function PageHero({
         className="pointer-events-none absolute -right-40 -top-32 z-0 hidden opacity-[0.15] sm:block"
       />
       <div className="page-x relative z-[1] flex flex-col gap-3.5 pb-9 pt-8 lg:pb-11 lg:pt-10">
-        <nav aria-label="Brotkrumen" className="text-[13px] text-eisblau">
+        <nav aria-label="Brotkrumen" className="text-[0.875rem] text-eisblau">
           <ol className="m-0 flex list-none flex-wrap gap-1 p-0">
             {crumbs.map((c, i) => (
               <li key={c.label} className="flex gap-1">

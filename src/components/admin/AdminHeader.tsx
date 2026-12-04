@@ -69,7 +69,7 @@ export function AdminHeader() {
           }`}
         >
           <div className="mb-4 flex items-center justify-between">
-            <span className="text-[15px] font-extrabold">Menü</span>
+            <span className="text-[0.9375rem] font-extrabold">Menü</span>
             <button
               type="button"
               onClick={() => setOpen(false)}
@@ -85,7 +85,7 @@ export function AdminHeader() {
               <Link
                 key={l.href}
                 href={l.href}
-                className={`rounded-xl px-3 py-3 text-[15px] font-bold ${
+                className={`rounded-xl px-3 py-3 text-[0.9375rem] font-bold ${
                   active ? "bg-white/15 text-white" : "text-white/85 hover:bg-white/10"
                 }`}
               >
@@ -95,7 +95,7 @@ export function AdminHeader() {
           })}
           <a
             href="/"
-            className="mt-2 rounded-xl bg-logogelb px-3 py-3 text-[15px] font-extrabold text-nachtblau"
+            className="mt-2 rounded-xl bg-logogelb px-3 py-3 text-[0.9375rem] font-extrabold text-nachtblau"
           >
             Website bearbeiten
           </a>

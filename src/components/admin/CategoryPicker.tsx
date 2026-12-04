@@ -27,7 +27,7 @@ export function CategoryPicker({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="text-[13px] font-extrabold text-nachtblau">
+      <span className="text-[0.875rem] font-extrabold text-nachtblau">
         Kategorien <span className="font-normal text-text-muted">(Mehrfachauswahl)</span>
       </span>
       <div className="flex flex-wrap gap-1.5">
@@ -40,20 +40,20 @@ export function CategoryPicker({
               type="button"
               aria-pressed={active}
               onClick={() => toggle(c.key)}
-              className={`flex h-10 items-center gap-1.5 rounded-full border px-3.5 text-[14px] font-bold ${
+              className={`flex h-10 items-center gap-1.5 rounded-full border px-3.5 text-[0.875rem] font-bold ${
                 active
                   ? "border-nachtblau bg-nachtblau text-white"
                   : "border-formrand bg-white text-nachtblau hover:border-nachtblau"
               }`}
             >
               {c.label}
-              {isPrimary && <span className="text-[11px] font-normal opacity-80">· Haupt</span>}
+              {isPrimary && <span className="text-[0.75rem] font-normal opacity-80">· Haupt</span>}
             </button>
           );
         })}
       </div>
       {selected.length === 0 && (
-        <p className="m-0 text-[12px] text-[#b3261e]">Bitte mindestens eine Kategorie wählen.</p>
+        <p className="m-0 text-[0.8125rem] text-[#b3261e]">Bitte mindestens eine Kategorie wählen.</p>
       )}
       {selected.map((key) => (
         <input key={key} type="hidden" name={name} value={key} />

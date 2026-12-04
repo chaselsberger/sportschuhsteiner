@@ -18,7 +18,7 @@ export default function VersandRueckgabePage() {
         title="Versand & Rückgabe"
       />
       <div className="page-x py-10 lg:py-16">
-        <div className="mx-auto max-w-3xl rounded-3xl border border-karte-rand bg-white p-6 text-[15px] leading-relaxed lg:p-10">
+        <div className="mx-auto max-w-3xl rounded-3xl border border-karte-rand bg-white p-6 text-[0.9375rem] leading-relaxed lg:p-10">
           <DraftNotice>
             Versandkosten und Rückgabefristen sind Platzhalter — bitte vom
             Kunden final festlegen lassen (siehe Briefing, offene Punkte).

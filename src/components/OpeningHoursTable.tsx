@@ -32,7 +32,7 @@ export function OpeningHoursTable({
   if (tone === "dark") {
     const rows = hoursRowsGrouped(today);
     return (
-      <dl className="flex flex-col text-[15px]">
+      <dl className="flex flex-col text-[0.9375rem]">
         {rows.map((row, i) => {
           const next = rows[i + 1];
           return (
@@ -73,7 +73,7 @@ export function OpeningHoursTable({
             row.isToday
               ? "-mx-3.5 flex justify-between gap-4 rounded-[10px] bg-nachtblau px-3.5 py-[13px] font-extrabold text-white"
               : `flex justify-between gap-4 border-b border-linie py-[13px] ${
-                  row.closed ? "text-[#6B7A80]" : ""
+                  row.closed ? "text-grau" : ""
                 }`
           }
         >

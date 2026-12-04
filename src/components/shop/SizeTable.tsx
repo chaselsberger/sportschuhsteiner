@@ -19,12 +19,12 @@ export function SizeTable() {
     <section id="groessentabelle" className="page-x scroll-mt-6 pb-20">
       <div className="rounded-3xl border border-karte-rand bg-white p-6 lg:p-8">
         <h2 className="t-h3 text-nachtblau">Größentabelle</h2>
-        <p className="mb-5 mt-2 text-[15px] text-text-muted">
+        <p className="mb-5 mt-2 text-[0.9375rem] text-text-muted">
           Richtwerte – jede Marke fällt etwas anders aus. Im Zweifel messen wir
           Ihren Fuß im Geschäft auf der Druckmessplatte.
         </p>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[420px] border-collapse text-left text-[15px]">
+          <table className="w-full min-w-[420px] border-collapse text-left text-[0.9375rem]">
             <thead>
               <tr className="border-b-2 border-nachtblau text-nachtblau">
                 <th scope="col" className="py-2.5 pr-4 font-extrabold">
